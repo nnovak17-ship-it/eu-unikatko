@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Trei cărți la 139 lei</title>
+<meta name="description" content="O carte costă 89 lei, două 124 lei, iar trei 139 lei. Pe care le iei, alegi tu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#8f0000;--deep:#640000;--sun:#ffd23f;--ink:#1b1212;--soft:#5f5252;--line:#e5dada;--tint:#fbf3f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Jost,Arial,Helvetica,sans-serif;overflow-x:clip;padding-bottom:112px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul{margin:0}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.08;font-weight:700;text-wrap:balance}
+.band{padding:clamp(36px,5.5vw,72px) max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin-top:10px}
+button,a.btn{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;text-align:center;line-height:1.2}
+.btn:hover{background:var(--deep)}
+:focus-visible{outline:3px solid #1d6fe0;outline-offset:2px}
+
+.top{background:var(--deep);color:#fff;text-align:center;font-size:15px;font-weight:500;padding:8px 16px}
+.timer{background:var(--sun);color:var(--ink);text-align:center;font-size:17px;font-weight:600;padding:7px 16px;line-height:1.25}
+.timer b{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero{background:var(--red);color:#fff;padding-block:clamp(28px,4vw,56px) clamp(32px,5vw,64px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.02;font-weight:800;text-wrap:balance}
+.hero p{font-size:clamp(18px,2vw,21px);margin:16px 0 24px;max-width:34ch}
+.hero .btn{background:var(--sun);color:var(--ink)}
+.hero .btn:hover{background:#ffe07a}
+.hero small{display:block;margin-top:14px;font-size:15px;color:#ffe3df}
+.fan{position:relative;container-type:inline-size;aspect-ratio:1/.92;max-width:520px;width:100%;margin:0 auto}
+.fan img{position:absolute;width:45%;filter:drop-shadow(0 18px 22px rgba(30,0,0,.5))}
+.fan img:nth-child(1){left:3%;top:13%;transform:rotate(-9deg)}
+.fan img:nth-child(2){right:3%;top:13%;transform:rotate(9deg)}
+.fan img:nth-child(3){left:27.5%;top:2%}
+.seal{position:absolute;right:0;bottom:0;width:37%;aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(-7deg);font-weight:700;line-height:1;font-size:4.6cqw}
+.seal span{white-space:nowrap}.seal i{display:block;font-style:normal;font-size:calc(var(--l,1)*1em)}.seal b{display:block;font-size:calc(var(--k,3)*1em);font-weight:800;margin-top:.08em}
+
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;align-items:stretch}
+.tier{border:2px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;background:#fff;text-align:left;color:inherit}
+.tier h3{font-size:21px;font-weight:600}
+.tier .p,.say b,.nw{white-space:nowrap}
+.tier .p{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tier .e{color:var(--soft)}
+.tier .n{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:500}
+.tier.best{border-color:var(--red);background:var(--tint);box-shadow:0 0 0 2px var(--red)}
+.tier.best .p{color:var(--red)}
+.tag{align-self:flex-start;background:var(--red);color:#fff;border-radius:6px;padding:3px 10px;font-size:15px;font-weight:600;margin-bottom:8px}
+s{color:var(--soft);text-decoration-thickness:1.5px}
+.ship{margin-top:16px;color:var(--soft)}
+
+.tint{background:var(--tint)}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.set div{display:flex;justify-content:center;background:#fff}
+.set img{width:36%;margin:0 -3%}
+.set img:nth-child(2){z-index:1;transform:scale(1.12)}
+.set h3{font-size:20px;font-weight:700;line-height:1.2}
+.set p{color:var(--soft);font-size:16px;flex:1;line-height:1.4}
+.ghost{min-height:48px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font-weight:700;padding:8px 12px}
+.ghost:hover{background:var(--red);color:#fff}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.chips button{min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.book{border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;background:#fff;position:relative}
+.book h3,.set h3,.set p,.book p,h1,h2{overflow-wrap:break-word}
+.book h3{hyphens:auto;hyphenate-limit-chars:13 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}
+.book img{mix-blend-mode:multiply;width:78%;margin:0 auto 14px;aspect-ratio:420/629;object-fit:contain}
+.book h3{font-size:19px;line-height:1.2;font-weight:700}
+.book p{color:var(--soft);font-size:16px;line-height:1.4;margin:6px 0 14px;flex:1}
+.book button{min-height:48px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
+.book button:hover{background:var(--deep)}
+.book.on{border-color:var(--red);background:var(--tint)}
+.book.on button{background:var(--ink)}
+.book[hidden]{display:none}
+
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.get{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.get li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.get li span:last-child{flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.get .sum{font-size:24px;font-weight:800;border-bottom:0;color:var(--red)}
+.get .sum span:last-child{font-weight:800}
+.red{background:var(--red);color:#fff}
+.red .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.red b{font-size:clamp(84px,14vw,168px);line-height:.85;font-weight:800;color:var(--sun)}
+.red p{max-width:58ch;margin-top:12px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink);margin-top:24px}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:15px 0;line-height:1.3}
+details p{color:var(--soft);padding-bottom:18px;max-width:70ch}
+.end{text-align:center}
+.end .btn{margin-top:22px}
+footer{background:var(--ink);color:#d9cccc;font-size:15px;padding:28px max(5vw,16px);text-align:center}
+footer a{color:#fff}
+
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 26px rgba(40,0,0,.14);z-index:20;padding:10px max(5vw,12px) calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{display:flex;align-items:center;gap:16px}
+.slots{display:flex;gap:6px;flex:none}
+.slot{width:46px;height:66px;border-radius:6px;border:2px dashed #c9b6b6;background:#fff;padding:0;display:grid;place-items:center;color:#8d7777;font-weight:600;font-size:18px}
+button.slot{border:1px solid var(--line);position:relative}
+button.slot img{height:62px;width:auto;object-fit:contain}
+button.slot::after{content:"×";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;line-height:19px;text-align:center}
+.say{flex:1;line-height:1.25}
+.say b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.say i{font-style:normal}
+.say span{display:block;font-size:15px;color:var(--soft)}
+.say span.nudge{color:var(--red);font-weight:600}
+.bar .btn{flex:none}
+.btn[disabled]{background:#cdbfbf;cursor:default}
+dialog{border:0;border-radius:14px;max-width:460px;width:calc(100% - 32px);padding:24px;color:var(--ink)}
+dialog::backdrop{background:rgba(30,0,0,.55)}
+dialog ul{padding-left:20px;margin:12px 0}
+dialog .btn{width:100%;margin-top:16px}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero .in,.why{grid-template-columns:minmax(0,1fr)}
+ .hero p{margin:12px 0 18px}.hero .btn{width:100%}
+ .fan{max-width:min(360px,39svh);order:-1}
+ .hero{padding-block:18px 26px}.hero .in{gap:14px}
+ .tiers{grid-template-columns:minmax(0,1fr);gap:10px}.tier{padding:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.book{padding:12px}.book img{width:88%}.book h3{font-size:17px}.book p{font-size:15px}
+ .red .in{grid-template-columns:minmax(0,1fr)}
+ .bar .in{gap:10px}.slots{gap:4px}.slot{width:34px;height:50px}button.slot img{height:46px}.say b{font-size:19px}.say span{font-size:14px;line-height:1.2}.bar .btn{padding:10px 16px;min-height:50px;font-size:17px}
+}
+@media(max-width:700px){
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:3px max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ .band{padding-block:34px}.lead{margin-top:8px}
+}
+@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book button{font-size:16px;line-height:1.15}}
+@media(max-width:430px){.sets{grid-template-columns:minmax(0,1fr)}.set img{width:27%}.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
+@media(max-width:400px){.say b{font-size:18px}.bar .btn{padding-inline:11px}}
+@media(max-width:374px){
+ .bar .in{gap:8px}.slots{gap:5px}.slot{width:29px;height:46px}button.slot img{height:42px}button.slot::after{right:-5px;width:17px;height:17px;font-size:13px;line-height:16px}
+ .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book button{padding:6px}
+}
+@media(max-width:700px) and (max-height:600px){.hero p{font-size:17px;margin:8px 0 12px}.hero small{margin-top:8px}.fan{max-width:26svh}.timer{padding-block:4px;font-size:15px}.timer b{font-size:16px}.top{padding-block:5px;font-size:14px}}
+@media(max-height:480px){.bar{padding-block:6px}.slot{height:44px;width:32px}button.slot img{height:40px}.bar .btn{min-height:44px;padding-block:6px}.fan{max-width:300px}}
+.bar{transition:transform .2s}.bar.off{transform:translateY(110%);visibility:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="Trei cărți la 139 lei"><meta property="og:description" content="O carte costă 89 lei, două 124 lei, iar trei 139 lei. Pe care le iei, alegi tu."><meta property="og:url" content="https://eu.unikatko.com/ro-trei-carti/"><meta property="og:image" content="https://eu.unikatko.com/ro-trei-carti/assets/og.jpg">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent',{content_name:'ro-trei-carti',content_type:'product',currency:'RON',value:139.0});
+</script>
+</head>
+<body>
+<div class="top">Plata la livrare · livrare în 2–3 zile</div>
+<div class="timer">Ofertă valabilă în limita stocului disponibil</div>
+<header class="hero band"><div class="in">
+ <div>
+  <h1>Ia trei cărți.<br>A treia te costă 15 lei.</h1>
+  <p>O carte costă 89 lei, două 124 lei, iar trei 139 lei. Pe care le iei, alegi tu.</p>
+  <a class="btn" href="#izberi">Alege-ți cele trei cărți</a>
+  <small>Plătești abia când ai coletul în mână.</small>
+ </div>
+ <div class="fan">
+  <img src="assets/govor.webp" alt="Vorbește ca un lider!" width="420" height="629">
+  <img src="assets/28pre.webp" alt="Metoda revoluționară pentru o relație fără certuri" width="420" height="629">
+  <img src="assets/magnet.webp" alt="Atracția din tine" width="420" height="629" fetchpriority=high>
+  <div class="seal" style="--k:1.93;--l:1"><span><i>a treia carte</i><b>15 lei</b></span></div>
+ </div>
+</div></header>
+
+<section class="band"><div class="in">
+ <h2>Cu cât iei mai multe, cu atât costă mai puțin fiecare</h2>
+ <div class="tiers">
+  <div class="tier"><h3>1 carte</h3><div class="p">89 lei</div><div class="e">preț obișnuit</div><div class="n">E în regulă dacă ai nevoie cu adevărat doar de una.</div></div>
+  <div class="tier"><h3>2 cărți</h3><div class="p">124 lei</div><div class="e">62 lei pe carte · separat <s>178 lei</s></div><div class="n">A doua carte te costă 35 lei.</div></div>
+  <div class="tier best"><span class="tag">Cel mai mult pentru banii tăi</span><h3>3 cărți + cadou</h3><div class="p">139 lei</div><div class="e">46,33 lei pe carte · separat <s>267 lei</s></div><div class="n">Doar 15 lei în plus față de două. Primești și planul de 30 de zile „De la citit la obicei”.</div></div>
+ </div>
+ <p class="ship">Livrarea costă 19,99 lei pentru tot coletul, fie că are o carte, fie că are trei. Dacă plătești la livrare, se adaugă 9,99 lei.</p>
+</div></section>
+
+<section class="band tint"><div class="in">
+ <h2>Nu știi care trei? Ia un trio gata făcut.</h2>
+ <p class="lead">Un clic și toate trei sunt în colet. Poți schimba în continuare orice carte.</p>
+ <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band" id="izberi"><div class="in">
+ <h2>Fă-ți propriul pachet</h2>
+ <p class="lead">Combină cum vrei: una pentru tine, una pentru partener, una cadou.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band tint"><div class="in why">
+ <div>
+  <h2>De ce putem da a treia carte la 15 lei?</h2>
+  <p class="lead">Pentru că un colet cu trei cărți ne costă aproape la fel ca unul cu o singură carte. Curierul vine o dată. Cutia o împachetăm o dată. Comanda o procesăm o dată.</p>
+  <p class="lead">Ce economisim așa scădem din preț. De aceea oferta e valabilă doar când toate cărțile pleacă în același colet.</p>
+ </div>
+ <ul class="get">
+  <li><span>Trei cărți tipărite, alese de tine</span><span>267 lei</span></li>
+  <li><span>Bonusurile cărților alese</span><span>incluse</span></li>
+  <li><span>Cadou: planul de 30 de zile „De la citit la obicei”. În fiecare zi puțină lectură și un singur lucru pe care îl faci chiar în ziua aceea. Îl primești pe e&#8209;mail.</span><span>0 lei</span></li>
+  <li class="sum"><span>Prețul tău</span><span>139 lei</span></li>
+ </ul>
+</div></section>
+
+<section class="band red"><div class="in">
+ <b>30</b>
+ <div><h2>Treizeci de zile să te răzgândești</h2><p>Răsfoiește cărțile acasă, în liniște. Dacă nu ți se potrivesc, scrie-ne la info@unikatko.com în 30 de zile de la livrare. Nu trebuie să dai explicații. Trimiți înapoi cărțile nedeteriorate și îți returnăm banii.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Înainte să comanzi</h2>
+ <details open><summary>Cât plătesc până la urmă?</summary><p>Prețul pachetului și 19,99 lei pentru livrare. Pentru trei cărți înseamnă 158,99 lei în total. Dacă plătești la livrare, se adaugă 9,99 lei.</p></details>
+ <details><summary>Cum pot plăti?</summary><p>La livrare, când primești coletul, sau în avans cu cardul ori prin PayPal.</p></details>
+ <details><summary>Când ajunge coletul?</summary><p>În 2–3 zile, la adresa ta. Toate cele trei cărți vin împreună.</p></details>
+ <details><summary>Cum primesc cadoul și bonusurile?</summary><p>Cadoul pentru trei cărți îl trimitem pe e-mailul tău, așa că scrie-l corect în comandă. La bonusurile fiecărei cărți ajungi prin codul QR din carte.</p></details>
+ <details><summary>Ce fac dacă vreau să returnez cărțile?</summary><p>Scrie-ne la info@unikatko.com în 30 de zile de la livrare. Cărțile trebuie să fie nedeteriorate, iar transportul de retur îl plătești tu. După ce le primim, îți returnăm banii.</p></details>
+</div></section>
+
+<section class="band tint end"><div class="in">
+ <h2>Două cărți la 124 lei sau trei la 139 lei?</h2>
+ <p class="lead" style="margin-inline:auto">Pentru o diferență de 15 lei ai o carte întreagă în plus. Oferta e valabilă cât timp titlurile alese sunt în stoc.</p>
+ <a class="btn" href="#izberi">Alege-ți cele trei cărți</a>
+</div></section>
+
+<footer>LIBRARIO d.o.o., Maistrova ulica 12, 9240 Ljutomer, Slovenia · <a href="mailto:info@unikatko.com">info@unikatko.com</a></footer>
+
+<div class="bar" role="region" aria-label="Pachetul tău"><div class="in">
+ <div class="slots" id="slots"></div>
+ <div class="say" id="say" aria-live="polite"></div>
+ <button class="btn" id="go" type="button">Comandă</button>
+</div></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="font-size:26px">Rezumatul comenzii</h2><div id="dt"></div><button class="btn" type="button" id="dx">Închide</button></dialog>
+
+<script>
+{
+
+const C={
+ "end": null,
+ "cc": "RO",
+ "live": true,
+ "shop": "https://ro.unikatko.eu",
+ "price": [
+  "",
+  "89 lei",
+  "124 lei",
+  "139 lei"
+ ],
+ "code": {
+  "2": "DOUACARTI",
+  "3": "TREICARTI"
+ },
+ "total": [
+  "",
+  "89 lei + 19,99 lei livrare = <b>108,99 lei<\/b>",
+  "124 lei + 19,99 lei livrare = <b>143,99 lei<\/b>",
+  "139 lei + 19,99 lei livrare = <b>158,99 lei<\/b>"
+ ],
+ "t": {
+  "all": "Ia-le pe toate la 139 lei",
+  "say0": "Alege prima carte",
+  "say1": "Adaugă a doua la 35 lei",
+  "say2": "Adaugă a treia la doar 15 lei",
+  "say3": "+ 19,99 lei livrare<i>, cadoul e inclus<\/i>",
+  "add0": "Adaugă în pachet",
+  "add1": "Adaugă la 35 lei",
+  "add2": "Adaugă la 15 lei",
+  "swap": "Schimbă ultima",
+  "rm": "Scoate",
+  "gift": "Cadou: planul „De la citit la obicei”",
+  "day": "z",
+  "ended": "Oferta s-a încheiat."
+ },
+ "cats": [
+  [
+   "*",
+   "Toate cărțile"
+  ],
+  [
+   "tine",
+   "Pentru tine"
+  ],
+  [
+   "relatii",
+   "Relații"
+  ],
+  [
+   "casa",
+   "Casă și familie"
+  ]
+ ],
+ "sets": [
+  [
+   "Pentru o casă mai liniștită",
+   "Mai puține țipete, mai puține certuri și mâncare ca la bunica.",
+   [
+    "28pos",
+    "28pre",
+    "bakin"
+   ]
+  ],
+  [
+   "Pentru ea",
+   "Încredere, limite și ce gândește el de fapt.",
+   [
+    "femme",
+    "magnet",
+    "um"
+   ]
+  ],
+  [
+   "Pentru el",
+   "Disciplină, vorbe care conving și curajul primului pas.",
+   [
+    "disci",
+    "govor",
+    "tajne"
+   ]
+  ],
+  [
+   "Pentru minte",
+   "Calm, cuvinte mai blânde și un obicei nou.",
+   [
+    "psih",
+    "ener",
+    "disci"
+   ]
+  ]
+ ],
+ "books": [
+  {
+   "k": "magnet",
+   "v": 56979931431261,
+   "c": "tine",
+   "t": "Atracția din tine",
+   "d": "Pune limite, nu mai căuta validare și atrage oamenii potriviți."
+  },
+  {
+   "k": "28pos",
+   "v": 56980292272477,
+   "c": "casa",
+   "t": "Metodă revoluționară pentru ascultarea copiilor",
+   "d": "Copilul ascultă fără țipete, pedepse și certuri. Plan de 28 de zile."
+  },
+  {
+   "k": "traum",
+   "v": 63857893081437,
+   "c": "casa",
+   "t": "Traumele copilăriei",
+   "d": "Cum te-au modelat părinții imaturi emoțional și cum te eliberezi."
+  },
+  {
+   "k": "femme",
+   "v": 56980121289053,
+   "c": "relatii",
+   "t": "Trezește-ți Femme Fatale-ul interior",
+   "d": "Limbajul corpului, carismă și siguranța femeii pe care n-o trece nimeni cu vederea."
+  },
+  {
+   "k": "vera2",
+   "v": 63860480672093,
+   "c": "tine",
+   "t": "Calea credinței",
+   "d": "Găsește pace și putere prin credință, în 14 zile."
+  },
+  {
+   "k": "govor",
+   "v": 56980074660189,
+   "c": "tine",
+   "t": "Vorbește ca un lider!",
+   "d": "Spune-o clar și cu încredere, ca oamenii să te asculte până la capăt."
+  },
+  {
+   "k": "disci",
+   "v": 63310607253853,
+   "c": "tine",
+   "t": "Disciplina care schimbă totul",
+   "d": "Decizii mici în fiecare zi, în loc de amânare. Un sistem care ține."
+  },
+  {
+   "k": "ai",
+   "v": 57148001452381,
+   "c": "tine",
+   "t": "AI pentru viața de zi cu zi",
+   "d": "Pași simpli ca inteligența artificială să lucreze pentru tine."
+  },
+  {
+   "k": "bakin",
+   "v": 63859943965021,
+   "c": "casa",
+   "t": "Bucătăria bunicii",
+   "d": "Rețete tradiționale și prăjituri de casă, cum le făcea bunica."
+  },
+  {
+   "k": "kriza",
+   "v": 63860417069405,
+   "c": "casa",
+   "t": "Plan de criză",
+   "d": "Cum îți ții familia în siguranță când se oprește curentul."
+  },
+  {
+   "k": "um",
+   "v": 62669414760797,
+   "c": "relatii",
+   "t": "În mintea bărbatului",
+   "d": "De ce se retrage și tace, și cum îl înțelegi cu adevărat."
+  },
+  {
+   "k": "pes",
+   "v": 57147756020061,
+   "c": "casa",
+   "t": "De la sălbatic la minunat",
+   "d": "Un câine care ascultă și nu trage de lesă. Program de 21 de zile."
+  },
+  {
+   "k": "mama",
+   "v": 63860364116317,
+   "c": "casa",
+   "t": "Mamă liniștită",
+   "d": "Cum să-ți crești copilul cu mai mult calm, chiar și în zilele grele."
+  },
+  {
+   "k": "28pre",
+   "v": 62744199922013,
+   "c": "relatii",
+   "t": "Metoda revoluționară pentru o relație fără certuri",
+   "d": "De la ceartă la apropiere. O provocare de 28 de zile pentru doi."
+  },
+  {
+   "k": "navez",
+   "v": 57147501052253,
+   "c": "relatii",
+   "t": "Tipuri de atașament emoțional",
+   "d": "Înțelege de ce alegi mereu același tip și construiește o relație sigură."
+  },
+  {
+   "k": "ener",
+   "v": 62624580993373,
+   "c": "tine",
+   "t": "Energia cuvintelor",
+   "d": "Cum vorbele tale îți schimbă emoțiile și relațiile."
+  },
+  {
+   "k": "tajne",
+   "v": 63859028459869,
+   "c": "relatii",
+   "t": "Secretele seducției",
+   "d": "Pentru bărbați: începe discuția fără teamă de refuz și du-o mai departe."
+  },
+  {
+   "k": "moc",
+   "v": 62502484279645,
+   "c": "tine",
+   "t": "Puterea cuvintelor",
+   "d": "Cum să vorbești ca vorbele tale să aibă greutate la muncă și acasă."
+  },
+  {
+   "k": "psih",
+   "v": 63859968606557,
+   "c": "tine",
+   "t": "Psihologia controlului",
+   "d": "Stăpânește-ți emoțiile și păstrează-ți calmul în orice situație."
+  },
+  {
+   "k": "vera",
+   "v": 63859918242141,
+   "c": "tine",
+   "t": "Puterea credinței",
+   "d": "Rugăciuni care aduc speranță și putere, în zilele bune și în cele grele."
+  }
+ ]
+};
+const B=C.books,$=i=>document.getElementById(i),by=k=>B.find(b=>b.k===k),src=k=>`assets/${k}.webp`,T=C.t;
+const KEY='paket-'+C.cc;
+let pick=[],cat='*';
+try{pick=JSON.parse(sessionStorage.getItem(KEY)||'[]').filter(by).slice(0,3)}catch{}
+const pre=(new URLSearchParams(location.search).get('knjiga')||'').toLowerCase();
+if(by(pre)&&!pick.includes(pre)&&pick.length<3)pick=[pre,...pick];
+
+$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy">`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="ghost" type="button" data-set="${i}">${T.all}</button></div>`).join('');
+$('chips').innerHTML=C.cats.map(([k,t])=>`<button type="button" data-cat="${k}">${t}</button>`).join('');
+$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3>${b.t}</h3><p>${b.d}</p><button type="button" data-add="${b.k}"></button></article>`).join('');
+
+let heroSeen=true;const bar=()=>document.querySelector('.bar').classList.toggle('off',!pick.length&&heroSeen);
+const draw=()=>{
+ const n=pick.length;
+ document.querySelectorAll('.book').forEach(e=>{
+  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('button');
+  e.hidden=cat!=='*'&&b.c!==cat;e.classList.toggle('on',on);
+  btn.textContent=on?T.rm:[T.add0,T.add1,T.add2,T.swap][n];
+  btn.setAttribute('aria-label',btn.textContent+': '+b.t);
+ });
+ document.querySelectorAll('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
+ $('slots').innerHTML=[0,1,2].map(i=>pick[i]?`<button class="slot" type="button" data-rm="${pick[i]}" aria-label="${T.rm}: ${by(pick[i]).t}"><img src="${src(pick[i])}" alt=""></button>`:`<div class="slot">${i+1}</div>`).join('');
+ $('say').innerHTML=n?`<b>${C.price[n]}</b><span class="${n<3?'nudge':''}">${T['say'+n]}</span>`:`<span>${T.say0}</span>`;
+ $('go').disabled=!n||(C.end&&Date.now()>=Date.parse(C.end));bar();
+ try{sessionStorage.setItem(KEY,JSON.stringify(pick))}catch{}
+};
+const END=C.end?Date.parse(C.end):Infinity;
+const tick=()=>{
+ const s=Math.floor((END-Date.now())/1000),z=n=>String(n).padStart(2,'0');
+ if(s<=0){$('timer').textContent=T.ended;$('go').disabled=true;clearInterval(tid);return}
+ const d=Math.floor(s/86400);$('tb').textContent=(d?d+'\u00a0'+T.day+' ':'')+[s%86400/3600,s%3600/60,s%60].map(x=>z(Math.floor(x))).join(':');
+};
+const tid=C.end&&setInterval(tick,1000);if(C.end)tick();
+const toggle=k=>{pick=pick.includes(k)?pick.filter(x=>x!==k):pick.length===3?[...pick.slice(0,2),k]:[...pick,k];draw()};
+const url=()=>{
+ const q=new URLSearchParams(location.search),n=pick.length;q.delete('knjiga');
+ if(C.code[n])q.set('discount',C.code[n]);
+ q.set('attributes[Ponudba]',n===3?'3 knjige + darilo':n===2?'2 knjigi':'1 knjiga');
+ return `${C.shop}/cart/${pick.map(k=>by(k).v+':1').join(',')}?${q}`;
+};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(d.add)toggle(d.add);
+ else if(d.rm)toggle(d.rm);
+ else if(d.cat){cat=d.cat;draw()}
+ else if(d.set){pick=[...C.sets[d.set][2]];draw()}
+ else if(t.id==='dx')$('dlg').close();
+ else if(t.id==='go'){
+  if(C.live){t.disabled=true;try{fbq('track','InitiateCheckout',{content_name:'ro-trei-carti',content_type:'product',num_items:pick.length,value:[0, 89.0, 124.0, 139.0][pick.length],currency:'RON'})}catch{}location.href=url();setTimeout(()=>t.disabled=false,4000);return}
+  $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
+  $('dt').dataset.url=url();$('dlg').showModal();
+ }
+});
+draw();
+new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;bar()}).observe(document.querySelector('.hero .btn'));
+}
+</script>
+</body>
+</html>

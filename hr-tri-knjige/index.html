@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Tri knjige za 29,99 €</title>
+<meta name="description" content="Jedna knjiga košta 19,99 €, dvije 26,99 €, a tri 29,99 €. Koje, biraš ti.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#8f0000;--deep:#640000;--sun:#ffd23f;--ink:#1b1212;--soft:#5f5252;--line:#e5dada;--tint:#fbf3f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Jost,Arial,Helvetica,sans-serif;overflow-x:clip;padding-bottom:112px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul{margin:0}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.08;font-weight:700;text-wrap:balance}
+.band{padding:clamp(36px,5.5vw,72px) max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin-top:10px}
+button,a.btn{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;text-align:center;line-height:1.2}
+.btn:hover{background:var(--deep)}
+:focus-visible{outline:3px solid #1d6fe0;outline-offset:2px}
+
+.top{background:var(--deep);color:#fff;text-align:center;font-size:15px;font-weight:500;padding:8px 16px}
+.timer{background:var(--sun);color:var(--ink);text-align:center;font-size:17px;font-weight:600;padding:7px 16px;line-height:1.25}
+.timer b{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero{background:var(--red);color:#fff;padding-block:clamp(28px,4vw,56px) clamp(32px,5vw,64px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.02;font-weight:800;text-wrap:balance}
+.hero p{font-size:clamp(18px,2vw,21px);margin:16px 0 24px;max-width:34ch}
+.hero .btn{background:var(--sun);color:var(--ink)}
+.hero .btn:hover{background:#ffe07a}
+.hero small{display:block;margin-top:14px;font-size:15px;color:#ffe3df}
+.fan{position:relative;container-type:inline-size;aspect-ratio:1/.92;max-width:520px;width:100%;margin:0 auto}
+.fan img{position:absolute;width:45%;filter:drop-shadow(0 18px 22px rgba(30,0,0,.5))}
+.fan img:nth-child(1){left:3%;top:13%;transform:rotate(-9deg)}
+.fan img:nth-child(2){right:3%;top:13%;transform:rotate(9deg)}
+.fan img:nth-child(3){left:27.5%;top:2%}
+.seal{position:absolute;right:0;bottom:0;width:37%;aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(-7deg);font-weight:700;line-height:1;font-size:4.6cqw}
+.seal span{white-space:nowrap}.seal i{display:block;font-style:normal;font-size:calc(var(--l,1)*1em)}.seal b{display:block;font-size:calc(var(--k,3)*1em);font-weight:800;margin-top:.08em}
+
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;align-items:stretch}
+.tier{border:2px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;background:#fff;text-align:left;color:inherit}
+.tier h3{font-size:21px;font-weight:600}
+.tier .p,.say b,.nw{white-space:nowrap}
+.tier .p{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tier .e{color:var(--soft)}
+.tier .n{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:500}
+.tier.best{border-color:var(--red);background:var(--tint);box-shadow:0 0 0 2px var(--red)}
+.tier.best .p{color:var(--red)}
+.tag{align-self:flex-start;background:var(--red);color:#fff;border-radius:6px;padding:3px 10px;font-size:15px;font-weight:600;margin-bottom:8px}
+s{color:var(--soft);text-decoration-thickness:1.5px}
+.ship{margin-top:16px;color:var(--soft)}
+
+.tint{background:var(--tint)}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.set div{display:flex;justify-content:center;background:#fff}
+.set img{width:36%;margin:0 -3%}
+.set img:nth-child(2){z-index:1;transform:scale(1.12)}
+.set h3{font-size:20px;font-weight:700;line-height:1.2}
+.set p{color:var(--soft);font-size:16px;flex:1;line-height:1.4}
+.ghost{min-height:48px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font-weight:700;padding:8px 12px}
+.ghost:hover{background:var(--red);color:#fff}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.chips button{min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.book{border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;background:#fff;position:relative}
+.book h3,.set h3,.set p,.book p,h1,h2{overflow-wrap:break-word}
+.book h3{hyphens:auto;hyphenate-limit-chars:13 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}
+.book img{mix-blend-mode:multiply;width:78%;margin:0 auto 14px;aspect-ratio:420/629;object-fit:contain}
+.book h3{font-size:19px;line-height:1.2;font-weight:700}
+.book p{color:var(--soft);font-size:16px;line-height:1.4;margin:6px 0 14px;flex:1}
+.book button{min-height:48px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
+.book button:hover{background:var(--deep)}
+.book.on{border-color:var(--red);background:var(--tint)}
+.book.on button{background:var(--ink)}
+.book[hidden]{display:none}
+
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.get{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.get li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.get li span:last-child{flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.get .sum{font-size:24px;font-weight:800;border-bottom:0;color:var(--red)}
+.get .sum span:last-child{font-weight:800}
+.red{background:var(--red);color:#fff}
+.red .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.red b{font-size:clamp(84px,14vw,168px);line-height:.85;font-weight:800;color:var(--sun)}
+.red p{max-width:58ch;margin-top:12px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink);margin-top:24px}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:15px 0;line-height:1.3}
+details p{color:var(--soft);padding-bottom:18px;max-width:70ch}
+.end{text-align:center}
+.end .btn{margin-top:22px}
+footer{background:var(--ink);color:#d9cccc;font-size:15px;padding:28px max(5vw,16px);text-align:center}
+footer a{color:#fff}
+
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 26px rgba(40,0,0,.14);z-index:20;padding:10px max(5vw,12px) calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{display:flex;align-items:center;gap:16px}
+.slots{display:flex;gap:6px;flex:none}
+.slot{width:46px;height:66px;border-radius:6px;border:2px dashed #c9b6b6;background:#fff;padding:0;display:grid;place-items:center;color:#8d7777;font-weight:600;font-size:18px}
+button.slot{border:1px solid var(--line);position:relative}
+button.slot img{height:62px;width:auto;object-fit:contain}
+button.slot::after{content:"×";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;line-height:19px;text-align:center}
+.say{flex:1;line-height:1.25}
+.say b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.say i{font-style:normal}
+.say span{display:block;font-size:15px;color:var(--soft)}
+.say span.nudge{color:var(--red);font-weight:600}
+.bar .btn{flex:none}
+.btn[disabled]{background:#cdbfbf;cursor:default}
+dialog{border:0;border-radius:14px;max-width:460px;width:calc(100% - 32px);padding:24px;color:var(--ink)}
+dialog::backdrop{background:rgba(30,0,0,.55)}
+dialog ul{padding-left:20px;margin:12px 0}
+dialog .btn{width:100%;margin-top:16px}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero .in,.why{grid-template-columns:minmax(0,1fr)}
+ .hero p{margin:12px 0 18px}.hero .btn{width:100%}
+ .fan{max-width:min(360px,39svh);order:-1}
+ .hero{padding-block:18px 26px}.hero .in{gap:14px}
+ .tiers{grid-template-columns:minmax(0,1fr);gap:10px}.tier{padding:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.book{padding:12px}.book img{width:88%}.book h3{font-size:17px}.book p{font-size:15px}
+ .red .in{grid-template-columns:minmax(0,1fr)}
+ .bar .in{gap:10px}.slots{gap:4px}.slot{width:34px;height:50px}button.slot img{height:46px}.say b{font-size:19px}.say span{font-size:14px;line-height:1.2}.bar .btn{padding:10px 16px;min-height:50px;font-size:17px}
+}
+@media(max-width:700px){
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:3px max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ .band{padding-block:34px}.lead{margin-top:8px}
+}
+@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book button{font-size:16px;line-height:1.15}}
+@media(max-width:430px){.sets{grid-template-columns:minmax(0,1fr)}.set img{width:27%}.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
+@media(max-width:400px){.say b{font-size:18px}.bar .btn{padding-inline:11px}}
+@media(max-width:374px){
+ .bar .in{gap:8px}.slots{gap:5px}.slot{width:29px;height:46px}button.slot img{height:42px}button.slot::after{right:-5px;width:17px;height:17px;font-size:13px;line-height:16px}
+ .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book button{padding:6px}
+}
+@media(max-width:700px) and (max-height:600px){.hero p{font-size:17px;margin:8px 0 12px}.hero small{margin-top:8px}.fan{max-width:26svh}.timer{padding-block:4px;font-size:15px}.timer b{font-size:16px}.top{padding-block:5px;font-size:14px}}
+@media(max-height:480px){.bar{padding-block:6px}.slot{height:44px;width:32px}button.slot img{height:40px}.bar .btn{min-height:44px;padding-block:6px}.fan{max-width:300px}}
+.bar{transition:transform .2s}.bar.off{transform:translateY(110%);visibility:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="Tri knjige za 29,99 €"><meta property="og:description" content="Jedna knjiga košta 19,99 €, dvije 26,99 €, a tri 29,99 €. Koje, biraš ti."><meta property="og:url" content="https://eu.unikatko.com/hr-tri-knjige/"><meta property="og:image" content="https://eu.unikatko.com/hr-tri-knjige/assets/og.jpg">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent',{content_name:'hr-tri-knjige',content_type:'product',currency:'EUR',value:29.99});
+</script>
+</head>
+<body>
+<div class="top">Plaćanje pouzećem · dostava 1–2 dana</div>
+<div class="timer">Ponuda vrijedi do isteka zaliha</div>
+<header class="hero band"><div class="in">
+ <div>
+  <h1>Uzmi tri knjige.<br>Treća te košta 3 €.</h1>
+  <p>Jedna knjiga košta 19,99 €, dvije 26,99 €, a tri 29,99 €. Koje, biraš ti.</p>
+  <a class="btn" href="#izberi">Odaberi svoje tri knjige</a>
+  <small>Platiš tek kad ti paket stigne u ruke.</small>
+ </div>
+ <div class="fan">
+  <img src="assets/govor.webp" alt="Govori kao vođa!" width="420" height="629">
+  <img src="assets/navez.webp" alt="Stilovi emocionalne privrženosti" width="420" height="629">
+  <img src="assets/izbiram.webp" alt="Dala sam sve, sada biram sebe" width="420" height="629" fetchpriority=high>
+  <div class="seal" style="--k:3.3;--l:1"><span><i>treća knjiga</i><b>3 €</b></span></div>
+ </div>
+</div></header>
+
+<section class="band"><div class="in">
+ <h2>Što više knjiga uzmeš, to je svaka jeftinija</h2>
+ <div class="tiers">
+  <div class="tier"><h3>1 knjiga</h3><div class="p">19,99 €</div><div class="e">uobičajena cijena</div><div class="n">U redu je ako ti stvarno treba samo jedna.</div></div>
+  <div class="tier"><h3>2 knjige</h3><div class="p">26,99 €</div><div class="e">13,50 € po knjizi · zasebno <s>39,98 €</s></div><div class="n">Druga knjiga te košta 7 €.</div></div>
+  <div class="tier best"><span class="tag">Najviše za tvoj novac</span><h3>3 knjige + poklon</h3><div class="p">29,99 €</div><div class="e">10 € po knjizi · zasebno <s>59,97 €</s></div><div class="n">Samo 3 € više nego za dvije. Uz njih dobivaš i 30-dnevni plan „Od čitanja do navike”.</div></div>
+ </div>
+ <p class="ship">Dostava je 2,99 € za cijeli paket, bilo da je u njemu jedna knjiga ili tri. Ako plaćaš pouzećem, dodaje se još 1,99 €.</p>
+</div></section>
+
+<section class="band tint"><div class="in">
+ <h2>Ne znaš koje tri? Uzmi gotov komplet.</h2>
+ <p class="lead">Jedan klik i sve tri su u paketu. Svaku knjigu još uvijek možeš zamijeniti.</p>
+ <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band" id="izberi"><div class="in">
+ <h2>Složi svoj paket</h2>
+ <p class="lead">Kombiniraj kako želiš: jednu za sebe, jednu za partnera, jednu za poklon.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band tint"><div class="in why">
+ <div>
+  <h2>Zašto treću knjigu možemo dati za 3 €?</h2>
+  <p class="lead">Zato što nas paket s tri knjige košta gotovo isto kao paket s jednom. Dostavljač dolazi jednom. Kutiju pakiramo jednom. Narudžbu obrađujemo jednom.</p>
+  <p class="lead">Ono što pritom uštedimo, skinemo s cijene. Zato ponuda vrijedi samo kad sve knjige idu u isti paket.</p>
+ </div>
+ <ul class="get">
+  <li><span>Tri tiskane knjige po tvom izboru</span><span>59,97 €</span></li>
+  <li><span>Bonusi koji idu uz odabrane knjige</span><span>uključeno</span></li>
+  <li><span>Poklon: 30-dnevni plan „Od čitanja do navike”. Svaki dan malo čitanja i jedna stvar koju napraviš još isti dan. Stiže ti na e&#8209;mail.</span><span>0 €</span></li>
+  <li class="sum"><span>Tvoja cijena</span><span>29,99 €</span></li>
+ </ul>
+</div></section>
+
+<section class="band red"><div class="in">
+ <b>30</b>
+ <div><h2>Trideset dana da se predomisliš</h2><p>Prelistaj knjige kod kuće, na miru. Ako ti ne odgovaraju, u roku od 30 dana od dostave piši nam na info@unikatko.com. Ne moraš navesti razlog. Neoštećene knjige pošalješ natrag i vraćamo ti novac.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Prije nego što naručiš</h2>
+ <details open><summary>Koliko plaćam na kraju?</summary><p>Cijenu paketa i 2,99 € dostave. Za tri knjige to je ukupno 32,98 €. Ako plaćaš pouzećem, dodaje se još 1,99 €.</p></details>
+ <details><summary>Kako mogu platiti?</summary><p>Pouzećem, kad preuzmeš paket, ili unaprijed karticom.</p></details>
+ <details><summary>Kada stiže paket?</summary><p>Za 1–2 dana, na kućnu adresu ili u BOX NOW paketomat. Sve tri knjige stižu zajedno.</p></details>
+ <details><summary>Kako dobivam poklon i bonuse?</summary><p>Poklon uz tri knjige šaljemo na tvoju e-mail adresu, zato je pri narudžbi upiši točno. Bonuse pojedine knjige otvaraš QR kodom u knjizi.</p></details>
+ <details><summary>Što ako želim vratiti knjige?</summary><p>U roku od 30 dana od dostave piši nam na info@unikatko.com. Knjige moraju biti neoštećene, a povratnu poštarinu plaćaš ti. Kad ih primimo, vraćamo ti novac.</p></details>
+</div></section>
+
+<section class="band tint end"><div class="in">
+ <h2>Dvije knjige za 26,99 € ili tri za 29,99 €?</h2>
+ <p class="lead" style="margin-inline:auto">Za 3 € razlike dobivaš cijelu knjigu više. Ponuda vrijedi dok odabranih naslova ima na zalihi.</p>
+ <a class="btn" href="#izberi">Odaberi svoje tri knjige</a>
+</div></section>
+
+<footer>LIBRARIO d.o.o., Maistrova ulica 12, 9240 Ljutomer, Slovenia · <a href="mailto:info@unikatko.com">info@unikatko.com</a></footer>
+
+<div class="bar" role="region" aria-label="Tvoj paket"><div class="in">
+ <div class="slots" id="slots"></div>
+ <div class="say" id="say" aria-live="polite"></div>
+ <button class="btn" id="go" type="button">Naruči</button>
+</div></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="font-size:26px">Pregled narudžbe</h2><div id="dt"></div><button class="btn" type="button" id="dx">Zatvori</button></dialog>
+
+<script>
+{
+
+const C={
+ "end": null,
+ "cc": "HR",
+ "live": true,
+ "shop": "https://hr.unikatko.eu",
+ "price": [
+  "",
+  "19,99 €",
+  "26,99 €",
+  "29,99 €"
+ ],
+ "code": {
+  "2": "DVIJEKNJIGE",
+  "3": "TRIKNJIGE"
+ },
+ "total": [
+  "",
+  "19,99 € + 2,99 € dostava = <b>22,98 €<\/b>",
+  "26,99 € + 2,99 € dostava = <b>29,98 €<\/b>",
+  "29,99 € + 2,99 € dostava = <b>32,98 €<\/b>"
+ ],
+ "t": {
+  "all": "Uzmi sve tri za 29,99 €",
+  "say0": "Odaberi prvu knjigu",
+  "say1": "Dodaj drugu za 7 €",
+  "say2": "Dodaj treću za samo 3 €",
+  "say3": "+ 2,99 € dostava<i>, poklon je uključen<\/i>",
+  "add0": "Dodaj u paket",
+  "add1": "Dodaj za 7 €",
+  "add2": "Dodaj za 3 €",
+  "swap": "Zamijeni zadnju",
+  "rm": "Ukloni",
+  "gift": "Poklon: plan „Od čitanja do navike”",
+  "day": "d",
+  "ended": "Ponuda je završena."
+ },
+ "cats": [
+  [
+   "*",
+   "Sve knjige"
+  ],
+  [
+   "sebe",
+   "Za sebe"
+  ],
+  [
+   "odnosi",
+   "Odnosi"
+  ],
+  [
+   "mir",
+   "Mir i vjera"
+  ],
+  [
+   "dom",
+   "Dom i slobodno vrijeme"
+  ]
+ ],
+ "sets": [
+  [
+   "Za nju",
+   "Granice, samopouzdanje i odnos koji te ne iscrpljuje.",
+   [
+    "izbiram",
+    "femme",
+    "navez"
+   ]
+  ],
+  [
+   "Za miran um",
+   "Mirna glava kad se oko tebe sve ubrza.",
+   [
+    "psih",
+    "vera",
+    "dlje"
+   ]
+  ],
+  [
+   "Za ljubitelje životinja",
+   "Psi, mačke i zagonetke za djecu.",
+   [
+    "kuzki",
+    "macky",
+    "detektiv"
+   ]
+  ],
+  [
+   "Za novi početak",
+   "Zatvori staro poglavlje i progovori svojim glasom.",
+   [
+    "preboli",
+    "izbiram",
+    "govor"
+   ]
+  ]
+ ],
+ "books": [
+  {
+   "k": "izbiram",
+   "v": 57599336251765,
+   "c": "sebe",
+   "t": "Dala sam sve, sada biram sebe",
+   "d": "Za žene koje su umorne od toga da sve druge stavljaju ispred sebe."
+  },
+  {
+   "k": "femme",
+   "v": 55184027386229,
+   "c": "odnosi",
+   "t": "Probudite svoju unutarnju Femme Fatale",
+   "d": "Govor tijela, karizma i samopouzdanje žene koju nitko ne previdi."
+  },
+  {
+   "k": "airfry",
+   "v": 57816708219253,
+   "c": "dom",
+   "t": "Kuharica za air fryer",
+   "d": "150 jednostavnih recepata. Brzo, hrskavo i s manje masnoće."
+  },
+  {
+   "k": "psih",
+   "v": 56902917063029,
+   "c": "mir",
+   "t": "Psihologija kontrole",
+   "d": "Ovladaj emocijama i zadrži mir u svakoj situaciji."
+  },
+  {
+   "k": "sparta",
+   "v": 57693075308917,
+   "c": "sebe",
+   "t": "Misli kao Spartanac",
+   "d": "Disciplina i čelična volja za dane kad ti se sve odgađa."
+  },
+  {
+   "k": "navez",
+   "v": 57193573024117,
+   "c": "odnosi",
+   "t": "Stilovi emocionalne privrženosti",
+   "d": "Prepoznaj zašto uvijek biraš isti tip i izgradi siguran odnos."
+  },
+  {
+   "k": "govor",
+   "v": 56426566287733,
+   "c": "sebe",
+   "t": "Govori kao vođa!",
+   "d": "Reci jasno i samouvjereno, tako da te ljudi slušaju do kraja."
+  },
+  {
+   "k": "stitna",
+   "v": 57816687903093,
+   "c": "dom",
+   "t": "Kuharica za Hashimoto",
+   "d": "Recepti za 10–20 minuta koji se sviđaju cijeloj obitelji."
+  },
+  {
+   "k": "kuzki",
+   "v": 57648957751669,
+   "c": "dom",
+   "t": "Psi koji mijenjaju živote",
+   "d": "Istinite priče i znanost o tome zašto nas pas smiruje."
+  },
+  {
+   "k": "konji",
+   "v": 57599307874677,
+   "c": "dom",
+   "t": "Konji koji mijenjaju živote",
+   "d": "Istinite priče i znanost o miru koji nađeš uz konja."
+  },
+  {
+   "k": "mist",
+   "v": 55210887709045,
+   "c": "mir",
+   "t": "Moć crne magije",
+   "d": "Putovanje kroz više sile, horoskop i skrivene energije."
+  },
+  {
+   "k": "preboli",
+   "v": 57643943199093,
+   "c": "odnosi",
+   "t": "Kako preboljeti bivšu ljubav",
+   "d": "Vodič kroz srce i um kad misli na prošlu vezu nikako ne prestaju."
+  },
+  {
+   "k": "disci",
+   "v": 56705109426549,
+   "c": "sebe",
+   "t": "Disciplina koja mijenja sve",
+   "d": "Male dnevne odluke umjesto odgađanja. Sustav koji traje."
+  },
+  {
+   "k": "vera",
+   "v": 56902913753461,
+   "c": "mir",
+   "t": "Snaga vjere",
+   "d": "Molitve koje donose nadu i snagu, za dobre i za teške dane."
+  },
+  {
+   "k": "zlocini",
+   "v": 57643990548853,
+   "c": "dom",
+   "t": "Tajanstveni zločini",
+   "d": "80 zagonetki. Hoćeš li riješiti slučaj prije detektiva?"
+  },
+  {
+   "k": "macky",
+   "v": 57816685379957,
+   "c": "dom",
+   "t": "Mačke koje mijenjaju živote",
+   "d": "Priče i znanost o tome zašto mačje predenje smiruje misli."
+  },
+  {
+   "k": "detektiv",
+   "v": 57816682135925,
+   "c": "dom",
+   "t": "Mali detektiv",
+   "d": "60 slučajeva za djecu od 8 do 12 godina, uz koje mobitel ostaje na stolu."
+  },
+  {
+   "k": "akademia",
+   "v": 57816706384245,
+   "c": "dom",
+   "t": "Akademija sedam vjetrova",
+   "d": "Čarobni pustolovni roman za čitatelje od 9 do 13 godina."
+  },
+  {
+   "k": "dlje",
+   "v": 57799526941045,
+   "c": "sebe",
+   "t": "Kako živjeti dulje",
+   "d": "Male dnevne navike za srce, krvne žile i više energije."
+  },
+  {
+   "k": "macka",
+   "v": 57816680956277,
+   "c": "dom",
+   "t": "Mačji jezik",
+   "d": "Što ti mačka govori repom, ušima i mijaukanjem i kako joj odgovoriti."
+  }
+ ]
+};
+const B=C.books,$=i=>document.getElementById(i),by=k=>B.find(b=>b.k===k),src=k=>`assets/${k}.webp`,T=C.t;
+const KEY='paket-'+C.cc;
+let pick=[],cat='*';
+try{pick=JSON.parse(sessionStorage.getItem(KEY)||'[]').filter(by).slice(0,3)}catch{}
+const pre=(new URLSearchParams(location.search).get('knjiga')||'').toLowerCase();
+if(by(pre)&&!pick.includes(pre)&&pick.length<3)pick=[pre,...pick];
+
+$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy">`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="ghost" type="button" data-set="${i}">${T.all}</button></div>`).join('');
+$('chips').innerHTML=C.cats.map(([k,t])=>`<button type="button" data-cat="${k}">${t}</button>`).join('');
+$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3>${b.t}</h3><p>${b.d}</p><button type="button" data-add="${b.k}"></button></article>`).join('');
+
+let heroSeen=true;const bar=()=>document.querySelector('.bar').classList.toggle('off',!pick.length&&heroSeen);
+const draw=()=>{
+ const n=pick.length;
+ document.querySelectorAll('.book').forEach(e=>{
+  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('button');
+  e.hidden=cat!=='*'&&b.c!==cat;e.classList.toggle('on',on);
+  btn.textContent=on?T.rm:[T.add0,T.add1,T.add2,T.swap][n];
+  btn.setAttribute('aria-label',btn.textContent+': '+b.t);
+ });
+ document.querySelectorAll('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
+ $('slots').innerHTML=[0,1,2].map(i=>pick[i]?`<button class="slot" type="button" data-rm="${pick[i]}" aria-label="${T.rm}: ${by(pick[i]).t}"><img src="${src(pick[i])}" alt=""></button>`:`<div class="slot">${i+1}</div>`).join('');
+ $('say').innerHTML=n?`<b>${C.price[n]}</b><span class="${n<3?'nudge':''}">${T['say'+n]}</span>`:`<span>${T.say0}</span>`;
+ $('go').disabled=!n||(C.end&&Date.now()>=Date.parse(C.end));bar();
+ try{sessionStorage.setItem(KEY,JSON.stringify(pick))}catch{}
+};
+const END=C.end?Date.parse(C.end):Infinity;
+const tick=()=>{
+ const s=Math.floor((END-Date.now())/1000),z=n=>String(n).padStart(2,'0');
+ if(s<=0){$('timer').textContent=T.ended;$('go').disabled=true;clearInterval(tid);return}
+ const d=Math.floor(s/86400);$('tb').textContent=(d?d+'\u00a0'+T.day+' ':'')+[s%86400/3600,s%3600/60,s%60].map(x=>z(Math.floor(x))).join(':');
+};
+const tid=C.end&&setInterval(tick,1000);if(C.end)tick();
+const toggle=k=>{pick=pick.includes(k)?pick.filter(x=>x!==k):pick.length===3?[...pick.slice(0,2),k]:[...pick,k];draw()};
+const url=()=>{
+ const q=new URLSearchParams(location.search),n=pick.length;q.delete('knjiga');
+ if(C.code[n])q.set('discount',C.code[n]);
+ q.set('attributes[Ponudba]',n===3?'3 knjige + darilo':n===2?'2 knjigi':'1 knjiga');
+ return `${C.shop}/cart/${pick.map(k=>by(k).v+':1').join(',')}?${q}`;
+};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(d.add)toggle(d.add);
+ else if(d.rm)toggle(d.rm);
+ else if(d.cat){cat=d.cat;draw()}
+ else if(d.set){pick=[...C.sets[d.set][2]];draw()}
+ else if(t.id==='dx')$('dlg').close();
+ else if(t.id==='go'){
+  if(C.live){t.disabled=true;try{fbq('track','InitiateCheckout',{content_name:'hr-tri-knjige',content_type:'product',num_items:pick.length,value:[0, 19.99, 26.99, 29.99][pick.length],currency:'EUR'})}catch{}location.href=url();setTimeout(()=>t.disabled=false,4000);return}
+  $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
+  $('dt').dataset.url=url();$('dlg').showModal();
+ }
+});
+draw();
+new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;bar()}).observe(document.querySelector('.hero .btn'));
+}
+</script>
+</body>
+</html>

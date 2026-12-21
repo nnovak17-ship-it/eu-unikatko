@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Három könyv 11 690 Ft-ért</title>
+<meta name="description" content="Egy könyv 7 790 Ft, kettő 10 490 Ft, három pedig 11 690 Ft. Hogy melyik három, azt te döntöd el.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#8f0000;--deep:#640000;--sun:#ffd23f;--ink:#1b1212;--soft:#5f5252;--line:#e5dada;--tint:#fbf3f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Jost,Arial,Helvetica,sans-serif;overflow-x:clip;padding-bottom:112px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul{margin:0}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.08;font-weight:700;text-wrap:balance}
+.band{padding:clamp(36px,5.5vw,72px) max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin-top:10px}
+button,a.btn{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;text-align:center;line-height:1.2}
+.btn:hover{background:var(--deep)}
+:focus-visible{outline:3px solid #1d6fe0;outline-offset:2px}
+
+.top{background:var(--deep);color:#fff;text-align:center;font-size:15px;font-weight:500;padding:8px 16px}
+.timer{background:var(--sun);color:var(--ink);text-align:center;font-size:17px;font-weight:600;padding:7px 16px;line-height:1.25}
+.timer b{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero{background:var(--red);color:#fff;padding-block:clamp(28px,4vw,56px) clamp(32px,5vw,64px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.02;font-weight:800;text-wrap:balance}
+.hero p{font-size:clamp(18px,2vw,21px);margin:16px 0 24px;max-width:34ch}
+.hero .btn{background:var(--sun);color:var(--ink)}
+.hero .btn:hover{background:#ffe07a}
+.hero small{display:block;margin-top:14px;font-size:15px;color:#ffe3df}
+.fan{position:relative;container-type:inline-size;aspect-ratio:1/.92;max-width:520px;width:100%;margin:0 auto}
+.fan img{position:absolute;width:45%;filter:drop-shadow(0 18px 22px rgba(30,0,0,.5))}
+.fan img:nth-child(1){left:3%;top:13%;transform:rotate(-9deg)}
+.fan img:nth-child(2){right:3%;top:13%;transform:rotate(9deg)}
+.fan img:nth-child(3){left:27.5%;top:2%}
+.seal{position:absolute;right:0;bottom:0;width:37%;aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(-7deg);font-weight:700;line-height:1;font-size:4.6cqw}
+.seal span{white-space:nowrap}.seal i{display:block;font-style:normal;font-size:calc(var(--l,1)*1em)}.seal b{display:block;font-size:calc(var(--k,3)*1em);font-weight:800;margin-top:.08em}
+
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;align-items:stretch}
+.tier{border:2px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;background:#fff;text-align:left;color:inherit}
+.tier h3{font-size:21px;font-weight:600}
+.tier .p,.say b,.nw{white-space:nowrap}
+.tier .p{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tier .e{color:var(--soft)}
+.tier .n{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:500}
+.tier.best{border-color:var(--red);background:var(--tint);box-shadow:0 0 0 2px var(--red)}
+.tier.best .p{color:var(--red)}
+.tag{align-self:flex-start;background:var(--red);color:#fff;border-radius:6px;padding:3px 10px;font-size:15px;font-weight:600;margin-bottom:8px}
+s{color:var(--soft);text-decoration-thickness:1.5px}
+.ship{margin-top:16px;color:var(--soft)}
+
+.tint{background:var(--tint)}
+.sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.set div{display:flex;justify-content:center;background:#fff}
+.set img{width:36%;margin:0 -3%}
+.set img:nth-child(2){z-index:1;transform:scale(1.12)}
+.set h3{font-size:20px;font-weight:700;line-height:1.2}
+.set p{color:var(--soft);font-size:16px;flex:1;line-height:1.4}
+.ghost{min-height:48px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font-weight:700;padding:8px 12px}
+.ghost:hover{background:var(--red);color:#fff}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.chips button{min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.book{border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;background:#fff;position:relative}
+.book h3,.set h3,.set p,.book p,h1,h2{overflow-wrap:break-word}
+.book h3{hyphens:auto;hyphenate-limit-chars:13 6 5;-webkit-hyphenate-limit-before:6;-webkit-hyphenate-limit-after:5}
+.book img{mix-blend-mode:multiply;width:78%;margin:0 auto 14px;aspect-ratio:420/629;object-fit:contain}
+.book h3{font-size:19px;line-height:1.2;font-weight:700}
+.book p{color:var(--soft);font-size:16px;line-height:1.4;margin:6px 0 14px;flex:1}
+.book button{min-height:48px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
+.book button:hover{background:var(--deep)}
+.book.on{border-color:var(--red);background:var(--tint)}
+.book.on button{background:var(--ink)}
+.book[hidden]{display:none}
+
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.get{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.get li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.get li span:last-child{flex:none;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.get .sum{font-size:24px;font-weight:800;border-bottom:0;color:var(--red)}
+.get .sum span:last-child{font-weight:800}
+.red{background:var(--red);color:#fff}
+.red .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.red b{font-size:clamp(84px,14vw,168px);line-height:.85;font-weight:800;color:var(--sun)}
+.red p{max-width:58ch;margin-top:12px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink);margin-top:24px}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:15px 0;line-height:1.3}
+details p{color:var(--soft);padding-bottom:18px;max-width:70ch}
+.end{text-align:center}
+.end .btn{margin-top:22px}
+footer{background:var(--ink);color:#d9cccc;font-size:15px;padding:28px max(5vw,16px);text-align:center}
+footer a{color:#fff}
+
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 26px rgba(40,0,0,.14);z-index:20;padding:10px max(5vw,12px) calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{display:flex;align-items:center;gap:16px}
+.slots{display:flex;gap:6px;flex:none}
+.slot{width:46px;height:66px;border-radius:6px;border:2px dashed #c9b6b6;background:#fff;padding:0;display:grid;place-items:center;color:#8d7777;font-weight:600;font-size:18px}
+button.slot{border:1px solid var(--line);position:relative}
+button.slot img{height:62px;width:auto;object-fit:contain}
+button.slot::after{content:"×";position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;line-height:19px;text-align:center}
+.say{flex:1;line-height:1.25}
+.say b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.say i{font-style:normal}
+.say span{display:block;font-size:15px;color:var(--soft)}
+.say span.nudge{color:var(--red);font-weight:600}
+.bar .btn{flex:none}
+.btn[disabled]{background:#cdbfbf;cursor:default}
+dialog{border:0;border-radius:14px;max-width:460px;width:calc(100% - 32px);padding:24px;color:var(--ink)}
+dialog::backdrop{background:rgba(30,0,0,.55)}
+dialog ul{padding-left:20px;margin:12px 0}
+dialog .btn{width:100%;margin-top:16px}
+@media(max-width:900px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero .in,.why{grid-template-columns:minmax(0,1fr)}
+ .hero p{margin:12px 0 18px}.hero .btn{width:100%}
+ .fan{max-width:min(360px,39svh);order:-1}
+ .hero{padding-block:18px 26px}.hero .in{gap:14px}
+ .tiers{grid-template-columns:minmax(0,1fr);gap:10px}.tier{padding:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.book{padding:12px}.book img{width:88%}.book h3{font-size:17px}.book p{font-size:15px}
+ .red .in{grid-template-columns:minmax(0,1fr)}
+ .bar .in{gap:10px}.slots{gap:4px}.slot{width:34px;height:50px}button.slot img{height:46px}.say b{font-size:19px}.say span{font-size:14px;line-height:1.2}.bar .btn{padding:10px 16px;min-height:50px;font-size:17px}
+}
+@media(max-width:700px){
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:3px max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ .band{padding-block:34px}.lead{margin-top:8px}
+}
+@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book button{font-size:16px;line-height:1.15}}
+@media(max-width:430px){.sets{grid-template-columns:minmax(0,1fr)}.set img{width:27%}.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
+@media(max-width:400px){.say b{font-size:18px}.bar .btn{padding-inline:11px}}
+@media(max-width:374px){
+ .bar .in{gap:8px}.slots{gap:5px}.slot{width:29px;height:46px}button.slot img{height:42px}button.slot::after{right:-5px;width:17px;height:17px;font-size:13px;line-height:16px}
+ .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book button{padding:6px}
+}
+@media(max-width:700px) and (max-height:600px){.hero p{font-size:17px;margin:8px 0 12px}.hero small{margin-top:8px}.fan{max-width:26svh}.timer{padding-block:4px;font-size:15px}.timer b{font-size:16px}.top{padding-block:5px;font-size:14px}}
+@media(max-height:480px){.bar{padding-block:6px}.slot{height:44px;width:32px}button.slot img{height:40px}.bar .btn{min-height:44px;padding-block:6px}.fan{max-width:300px}}
+.bar{transition:transform .2s}.bar.off{transform:translateY(110%);visibility:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+<meta property="og:type" content="website"><meta property="og:title" content="Három könyv 11 690 Ft-ért"><meta property="og:description" content="Egy könyv 7 790 Ft, kettő 10 490 Ft, három pedig 11 690 Ft. Hogy melyik három, azt te döntöd el."><meta property="og:url" content="https://eu.unikatko.com/hu-harom-konyv/"><meta property="og:image" content="https://eu.unikatko.com/hu-harom-konyv/assets/og.jpg">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent',{content_name:'hu-harom-konyv',content_type:'product',currency:'HUF',value:11690.0});
+</script>
+</head>
+<body>
+<div class="top">Fizetés utánvéttel · szállítás 2–3 nap</div>
+<div class="timer">Az ajánlat a készlet erejéig érvényes</div>
+<header class="hero band"><div class="in">
+ <div>
+  <h1>Vigyél három könyvet.<br>A harmadik csak 1 200 Ft.</h1>
+  <p>Egy könyv 7 790 Ft, kettő 10 490 Ft, három pedig 11 690 Ft. Hogy melyik három, azt te döntöd el.</p>
+  <a class="btn" href="#izberi">Kiválasztom a három könyvet</a>
+  <small>Csak akkor fizetsz, amikor a csomag már a kezedben van.</small>
+ </div>
+ <div class="fan">
+  <img src="assets/neuklonljiv.webp" alt="Törhetetlen elme" width="420" height="629">
+  <img src="assets/zlocini.webp" alt="Rejtélyes bűnesetek" width="420" height="629">
+  <img src="assets/preboli.webp" alt="Hogyan lépj túl az exeden" width="420" height="629" fetchpriority=high>
+  <div class="seal" style="--k:1.45;--l:1"><span><i>a harmadik</i><b>1 200 Ft</b></span></div>
+ </div>
+</div></header>
+
+<section class="band"><div class="in">
+ <h2>Minél több könyv, annál olcsóbb darabja</h2>
+ <div class="tiers">
+  <div class="tier"><h3>1 könyv</h3><div class="p">7 790 Ft</div><div class="e">rendes ár</div><div class="n">Rendben van, ha tényleg csak egyre van szükséged.</div></div>
+  <div class="tier"><h3>2 könyv</h3><div class="p">10 490 Ft</div><div class="e">5 245 Ft / könyv · külön <s>15 580 Ft</s></div><div class="n">A második könyv 2 700 Ft.</div></div>
+  <div class="tier best"><span class="tag">A legtöbb a pénzedért</span><h3>3 könyv + ajándék</h3><div class="p">11 690 Ft</div><div class="e">3 897 Ft / könyv · külön <s>23 370 Ft</s></div><div class="n">Csak 1 200 Ft a különbség a két könyvhöz képest. Mellé jár az „Olvasásból szokás” 30 napos terv is.</div></div>
+ </div>
+ <p class="ship">A szállítás 970 Ft-tól a teljes csomagra, akár egy, akár három könyv van benne. Utánvétnél erre még 800 Ft jön.</p>
+</div></section>
+
+<section class="band tint"><div class="in">
+ <h2>Nem tudod, melyik hármat? Válassz kész csomagot.</h2>
+ <p class="lead">Egy kattintás, és mindhárom a csomagodban van. Bármelyiket még kicserélheted.</p>
+ <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band" id="izberi"><div class="in">
+ <h2>Állítsd össze a csomagodat</h2>
+ <p class="lead">Keverd, ahogy szeretnéd: egyet magadnak, egyet a párodnak, egyet ajándékba.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band tint"><div class="in why">
+ <div>
+  <h2>Hogyan adhatjuk a harmadik könyvet 1 200 Ft-ért?</h2>
+  <p class="lead">Úgy, hogy egy háromkönyves csomag szinte ugyanannyiba kerül nekünk, mint egy egykönyves. A futár egyszer megy ki. A dobozt egyszer csomagoljuk. A rendelést egyszer dolgozzuk fel.</p>
+  <p class="lead">Amit így megspórolunk, azt levonjuk az árból. Ezért az ajánlat csak akkor érvényes, ha minden könyv egy csomagban megy.</p>
+ </div>
+ <ul class="get">
+  <li><span>Három nyomtatott könyv, a te választásod szerint</span><span>23 370 Ft</span></li>
+  <li><span>A kiválasztott könyvekhez járó bónuszok</span><span>benne van</span></li>
+  <li><span>Ajándék: „Olvasásból szokás”, 30 napos terv. Mindennap egy kis olvasás és egyetlen dolog, amit még aznap megteszel. E&#8209;mailben küldjük.</span><span>0 Ft</span></li>
+  <li class="sum"><span>A te árad</span><span>11 690 Ft</span></li>
+ </ul>
+</div></section>
+
+<section class="band red"><div class="in">
+ <b>30</b>
+ <div><h2>Harminc nap, hogy meggondold magad</h2><p>Lapozd át a könyveket otthon, nyugodtan. Ha nem tetszenek, a kézbesítéstől számított 30 napon belül írj nekünk az info@unikatko.com címre. Indokolnod nem kell. A sértetlen könyveket visszaküldöd, mi pedig visszaadjuk a vételárat.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Mielőtt megrendeled</h2>
+ <details open><summary>Mennyit fizetek a végén?</summary><p>A csomag árát és a szállítást, ami 970 Ft-tól indul. Három könyvnél a végösszeg 12 660 Ft-tól indul. Utánvétnél erre még 800 Ft jön.</p></details>
+ <details><summary>Hogyan fizethetek?</summary><p>Utánvéttel, a csomag átvételekor, vagy előre bankkártyával.</p></details>
+ <details><summary>Mikor érkezik meg?</summary><p>2–3 napon belül, házhoz vagy átvételi pontra. Mindhárom könyv egyszerre érkezik.</p></details>
+ <details><summary>Hogyan kapom meg az ajándékot és a bónuszokat?</summary><p>A három könyv mellé járó ajándékot e-mailben küldjük, ezért rendeléskor pontosan add meg az e-mail-címedet. Az egyes könyvek bónuszait a könyvben lévő QR-kóddal éred el.</p></details>
+ <details><summary>Mi van, ha vissza szeretném küldeni?</summary><p>A kézbesítéstől számított 30 napon belül írj az info@unikatko.com címre. A könyvek legyenek sértetlenek, a visszaküldés díját te állod. Amint megérkeznek, visszautaljuk a vételárat.</p></details>
+</div></section>
+
+<section class="band tint end"><div class="in">
+ <h2>Két könyv 10 490 Ft-ért vagy három 11 690 Ft-ért?</h2>
+ <p class="lead" style="margin-inline:auto">1 200 Ft különbségért egy egész könyvvel több a tiéd. Az ajánlat addig él, amíg a kiválasztott címek raktáron vannak.</p>
+ <a class="btn" href="#izberi">Kiválasztom a három könyvet</a>
+</div></section>
+
+<footer>LIBRARIO d.o.o., Maistrova ulica 12, 9240 Ljutomer, Slovenia · <a href="mailto:info@unikatko.com">info@unikatko.com</a></footer>
+
+<div class="bar" role="region" aria-label="A csomagod"><div class="in">
+ <div class="slots" id="slots"></div>
+ <div class="say" id="say" aria-live="polite"></div>
+ <button class="btn" id="go" type="button">Kérem</button>
+</div></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="font-size:26px">A rendelésed</h2><div id="dt"></div><button class="btn" type="button" id="dx">Bezárom</button></dialog>
+
+<script>
+{
+
+const C={
+ "end": null,
+ "cc": "HU",
+ "live": true,
+ "shop": "https://hu.unikatko.eu",
+ "price": [
+  "",
+  "7 790 Ft",
+  "10 490 Ft",
+  "11 690 Ft"
+ ],
+ "code": {
+  "2": "KETKONYV",
+  "3": "HAROMKONYV"
+ },
+ "total": [
+  "",
+  "7 790 Ft + 970 Ft-tól szállítás = <b>8 760 Ft-tól<\/b>",
+  "10 490 Ft + 970 Ft-tól szállítás = <b>11 460 Ft-tól<\/b>",
+  "11 690 Ft + 970 Ft-tól szállítás = <b>12 660 Ft-tól<\/b>"
+ ],
+ "t": {
+  "all": "Kérem mind a hármat: 11 690 Ft",
+  "say0": "Válaszd ki az első könyvet",
+  "say1": "A második csak 2 700 Ft",
+  "say2": "A harmadik csak 1 200 Ft",
+  "say3": "+ szállítás 970 Ft-tól<i>, az ajándék benne van<\/i>",
+  "add0": "Csomagba teszem",
+  "add1": "Kérem, +2 700 Ft",
+  "add2": "Kérem, +1 200 Ft",
+  "swap": "Az utolsó helyére",
+  "rm": "Kiveszem",
+  "gift": "Ajándék: „Olvasásból szokás” terv",
+  "day": "nap",
+  "ended": "Az ajánlat lejárt."
+ },
+ "cats": [
+  [
+   "*",
+   "Összes könyv"
+  ],
+  [
+   "maga",
+   "Önmagadnak"
+  ],
+  [
+   "kapcs",
+   "Kapcsolatok"
+  ],
+  [
+   "rejtely",
+   "Rejtély és túlélés"
+  ],
+  [
+   "otthon",
+   "Otthon és hobbi"
+  ]
+ ],
+ "sets": [
+  [
+   "Annak, aki mindig másokért él",
+   "Határok, energia és egy új kezdet.",
+   [
+    "izbiram",
+    "ravnovesje",
+    "preboli"
+   ]
+  ],
+  [
+   "Annak, aki halogat",
+   "Fegyelem, erős elme és egy határidő.",
+   [
+    "sparta",
+    "neuklonljiv",
+    "cas"
+   ]
+  ],
+  [
+   "Krimirajongóknak",
+   "Rejtvények, thriller és egy túlélési terv.",
+   [
+    "zlocini",
+    "opatrov",
+    "kriza"
+   ]
+  ],
+  [
+   "Otthonra",
+   "Pizza a sütőből és egy kutya, akit végre értesz.",
+   [
+    "pizza",
+    "psirec",
+    "zlocini"
+   ]
+  ]
+ ],
+ "books": [
+  {
+   "k": "zlocini",
+   "v": 55261609656657,
+   "c": "rejtely",
+   "t": "Rejtélyes bűnesetek",
+   "d": "80 detektívrejtvény. Megoldod, mielőtt a nyomozó leleplezi a tettest?"
+  },
+  {
+   "k": "izbiram",
+   "v": 55047709229393,
+   "c": "maga",
+   "t": "Mindent odaadtam, most magamat választom",
+   "d": "Nőknek, akik belefáradtak abba, hogy mindig mindenki más az első."
+  },
+  {
+   "k": "kuzki",
+   "v": 55275500110161,
+   "c": "otthon",
+   "t": "Kutyák, amelyek életeket változtatnak",
+   "d": "Igaz történetek és a tudomány válasza arra, miért nyugtat meg egy kutya."
+  },
+  {
+   "k": "sparta",
+   "v": 55483948138833,
+   "c": "maga",
+   "t": "Gondolkodj úgy, mint egy spártai",
+   "d": "Fegyelem és acélos akarat azokra a napokra, amikor halogatnál."
+  },
+  {
+   "k": "detektiv",
+   "v": 56010980426065,
+   "c": "rejtely",
+   "t": "A kis detektív",
+   "d": "60 rejtély 8–12 éves gyerekeknek, amelyek mellett a telefon az asztalon marad."
+  },
+  {
+   "k": "pizza",
+   "v": 53297188864337,
+   "c": "otthon",
+   "t": "Tökéletes pizza",
+   "d": "Ropogós tészta és levegős perem egy átlagos otthoni sütőből."
+  },
+  {
+   "k": "preboli",
+   "v": 55260682682705,
+   "c": "kapcs",
+   "t": "Hogyan lépj túl az exeden",
+   "d": "Útmutató szívnek és észnek, amikor folyton rá gondolsz."
+  },
+  {
+   "k": "konji",
+   "v": 55047705919825,
+   "c": "otthon",
+   "t": "Lovak, amelyek életeket változtatnak",
+   "d": "Igaz történetek és tudomány arról a nyugalomról, amelyet egy ló ad."
+  },
+  {
+   "k": "psirec",
+   "v": 56011009622353,
+   "c": "otthon",
+   "t": "Kutyanyelv",
+   "d": "Mit üzen a kutyád a farkával, a fülével és az ugatásával."
+  },
+  {
+   "k": "kapor",
+   "v": 56010979967313,
+   "c": "otthon",
+   "t": "A pontyhorgászat titkai",
+   "d": "Bevált szerelékek, csalik és taktikák minden évszakra."
+  },
+  {
+   "k": "kriza",
+   "v": 53735915127121,
+   "c": "rejtely",
+   "t": "Válságterv",
+   "d": "Hogyan maradj biztonságban a családoddal, ha elmegy az áram."
+  },
+  {
+   "k": "tajne",
+   "v": 53297073619281,
+   "c": "kapcs",
+   "t": "A csábítás titkai",
+   "d": "Férfiaknak: kezdj beszélgetést félelem nélkül, és vidd tovább."
+  },
+  {
+   "k": "airfry",
+   "v": 56009509405009,
+   "c": "otthon",
+   "t": "Air fryer szakácskönyv",
+   "d": "150 egyszerű recept. Gyorsan, ropogósan, kevesebb zsírral."
+  },
+  {
+   "k": "opatrov",
+   "v": 56011584536913,
+   "c": "rejtely",
+   "t": "A gondozónő",
+   "d": "Lélektani thriller. Az idős hölgy azt súgja: ne bízzon bennük."
+  },
+  {
+   "k": "macka",
+   "v": 56009506718033,
+   "c": "otthon",
+   "t": "Macskanyelv",
+   "d": "Mit üzen a macskád a farkával, a fülével és a nyávogásával."
+  },
+  {
+   "k": "neuklonljiv",
+   "v": 55261600940369,
+   "c": "maga",
+   "t": "Törhetetlen elme",
+   "d": "Leckék a mentális erőhöz, ha az akaraterőd a harmadik napra elfogy."
+  },
+  {
+   "k": "ravnovesje",
+   "v": 55261603332433,
+   "c": "maga",
+   "t": "Az egyensúly titka",
+   "d": "Étkezés, hormonok és szokások 30 felett, több energiáért."
+  },
+  {
+   "k": "mozog",
+   "v": 56011022336337,
+   "c": "maga",
+   "t": "Memóriatréning",
+   "d": "200 rejtvény és gyakorlat nagy betűkkel. Napi 10 perc elég."
+  },
+  {
+   "k": "cas",
+   "v": 55261608083793,
+   "c": "maga",
+   "t": "Fogy az idő",
+   "d": "Hány holnap telt el már? Könyv a rég halogatott terveidhez."
+  },
+  {
+   "k": "akademia",
+   "v": 56011607015761,
+   "c": "rejtely",
+   "t": "A Hét Szél Akadémiája",
+   "d": "Varázslatos kalandregény 9–13 éves olvasóknak."
+  }
+ ]
+};
+const B=C.books,$=i=>document.getElementById(i),by=k=>B.find(b=>b.k===k),src=k=>`assets/${k}.webp`,T=C.t;
+const KEY='paket-'+C.cc;
+let pick=[],cat='*';
+try{pick=JSON.parse(sessionStorage.getItem(KEY)||'[]').filter(by).slice(0,3)}catch{}
+const pre=(new URLSearchParams(location.search).get('knjiga')||'').toLowerCase();
+if(by(pre)&&!pick.includes(pre)&&pick.length<3)pick=[pre,...pick];
+
+$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy">`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="ghost" type="button" data-set="${i}">${T.all}</button></div>`).join('');
+$('chips').innerHTML=C.cats.map(([k,t])=>`<button type="button" data-cat="${k}">${t}</button>`).join('');
+$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3>${b.t}</h3><p>${b.d}</p><button type="button" data-add="${b.k}"></button></article>`).join('');
+
+let heroSeen=true;const bar=()=>document.querySelector('.bar').classList.toggle('off',!pick.length&&heroSeen);
+const draw=()=>{
+ const n=pick.length;
+ document.querySelectorAll('.book').forEach(e=>{
+  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('button');
+  e.hidden=cat!=='*'&&b.c!==cat;e.classList.toggle('on',on);
+  btn.textContent=on?T.rm:[T.add0,T.add1,T.add2,T.swap][n];
+  btn.setAttribute('aria-label',btn.textContent+': '+b.t);
+ });
+ document.querySelectorAll('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
+ $('slots').innerHTML=[0,1,2].map(i=>pick[i]?`<button class="slot" type="button" data-rm="${pick[i]}" aria-label="${T.rm}: ${by(pick[i]).t}"><img src="${src(pick[i])}" alt=""></button>`:`<div class="slot">${i+1}</div>`).join('');
+ $('say').innerHTML=n?`<b>${C.price[n]}</b><span class="${n<3?'nudge':''}">${T['say'+n]}</span>`:`<span>${T.say0}</span>`;
+ $('go').disabled=!n||(C.end&&Date.now()>=Date.parse(C.end));bar();
+ try{sessionStorage.setItem(KEY,JSON.stringify(pick))}catch{}
+};
+const END=C.end?Date.parse(C.end):Infinity;
+const tick=()=>{
+ const s=Math.floor((END-Date.now())/1000),z=n=>String(n).padStart(2,'0');
+ if(s<=0){$('timer').textContent=T.ended;$('go').disabled=true;clearInterval(tid);return}
+ const d=Math.floor(s/86400);$('tb').textContent=(d?d+'\u00a0'+T.day+' ':'')+[s%86400/3600,s%3600/60,s%60].map(x=>z(Math.floor(x))).join(':');
+};
+const tid=C.end&&setInterval(tick,1000);if(C.end)tick();
+const toggle=k=>{pick=pick.includes(k)?pick.filter(x=>x!==k):pick.length===3?[...pick.slice(0,2),k]:[...pick,k];draw()};
+const url=()=>{
+ const q=new URLSearchParams(location.search),n=pick.length;q.delete('knjiga');
+ if(C.code[n])q.set('discount',C.code[n]);
+ q.set('attributes[Ponudba]',n===3?'3 knjige + darilo':n===2?'2 knjigi':'1 knjiga');
+ return `${C.shop}/cart/${pick.map(k=>by(k).v+':1').join(',')}?${q}`;
+};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(d.add)toggle(d.add);
+ else if(d.rm)toggle(d.rm);
+ else if(d.cat){cat=d.cat;draw()}
+ else if(d.set){pick=[...C.sets[d.set][2]];draw()}
+ else if(t.id==='dx')$('dlg').close();
+ else if(t.id==='go'){
+  if(C.live){t.disabled=true;try{fbq('track','InitiateCheckout',{content_name:'hu-harom-konyv',content_type:'product',num_items:pick.length,value:[0, 7790.0, 10490.0, 11690.0][pick.length],currency:'HUF'})}catch{}location.href=url();setTimeout(()=>t.disabled=false,4000);return}
+  $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
+  $('dt').dataset.url=url();$('dlg').showModal();
+ }
+});
+draw();
+new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;bar()}).observe(document.querySelector('.hero .btn'));
+}
+</script>
+</body>
+</html>
