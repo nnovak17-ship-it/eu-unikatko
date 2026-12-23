@@ -741,6 +741,25 @@ footer .logo .ng{-webkit-text-stroke:0}
 
 <script>window.CFG={"market": "de_unikatko", "currency": "EUR", "checkoutBase": "https://de.unikatko.eu", "pixelId": "1880149752512955", "defaultTier": 0, "tiers": [{"qty": 1, "price": 29.99, "variantId": "56102364610901", "title": "1x NAILGUARD · 20 Tests", "now": "29,99 €", "was": "", "save": "", "sub": "1,50 € pro Test", "note": "Durchgestrichener Preis = Preis für dieselbe Anzahl einzelner Packungen.", "atc": "In den Warenkorb · 29,99 €", "deliv": "Kostenloser Versand, Lieferung in <b>2–3 Tagen</b>"}, {"qty": 2, "price": 49.98, "variantId": "56102364643669", "title": "2x NAILGUARD · 40 Tests", "now": "49,98 €", "was": "59,98 €", "save": "DU SPARST 10,00 €", "sub": "1,25 € pro Test", "note": "Durchgestrichener Preis = Preis für dieselbe Anzahl einzelner Packungen.", "atc": "In den Warenkorb · 49,98 €", "deliv": "Kostenloser Versand, Lieferung in <b>2–3 Tagen</b>"}, {"qty": 3, "price": 62.97, "variantId": "56102364676437", "title": "3x NAILGUARD · 60 Tests", "now": "62,97 €", "was": "89,97 €", "save": "DU SPARST 27,00 €", "sub": "1,05 € pro Test", "note": "Durchgestrichener Preis = Preis für dieselbe Anzahl einzelner Packungen.", "atc": "In den Warenkorb · 62,97 €", "deliv": "Kostenloser Versand, Lieferung in <b>2–3 Tagen</b>"}], "notConnected": "Die Kasse ist noch nicht verbunden.", "vs": {"em": ["🙈", "🧪"], "name": ["Kein Test", "Teststreifen"]}};</script>
 <script>
+var __AF=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'];
+var __AT=(function(){var s={},n={},K='uk_attr';
+  try{s=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+  if(s.ts&&Date.now()-s.ts>2592e6)s={};
+  try{var q=new URLSearchParams(location.search);
+    __AF.forEach(function(f){var v=q.get(f);if(v)n[f]=v.slice(0,500);});
+    if(n.utm_campaign||n.fbclid){s=n;s.ts=Date.now();}
+    else __AF.forEach(function(f){if(n[f]&&!s[f]){s[f]=n[f];s.ts=s.ts||Date.now();}});
+    if(s.ts)localStorage.setItem(K,JSON.stringify(s));}catch(e){}
+  return s;})();
+function __ad(u){try{
+  var a={},s=__AT,add=function(k,v){u+=(u.indexOf('?')>-1?'&':'?')+k+'='+encodeURIComponent(v);},
+    c=function(n){return decodeURIComponent((document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'');};
+  __AF.forEach(function(f){if(s[f]){a[f]=s[f];add(f,s[f]);}});
+  a._fbc=c('_fbc')||(s.fbclid?'fb.1.'+s.ts+'.'+s.fbclid:'');a._fbp=c('_fbp');a.landing_page=location.pathname;
+  for(var k in a)if(a[k])add('attributes%5B'+k+'%5D',a[k]);
+}catch(e){}return u;}
+</script>
+<script>
 (function () {
   var C = window.CFG, $ = function (s, r) { return (r || document).querySelector(s); },
     $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -779,7 +798,7 @@ footer .logo .ng{-webkit-text-stroke:0}
     fire('InitiateCheckout', { value: t.price, currency: C.currency, num_items: t.qty, content_ids: [String(t.variantId || '')], content_type: 'product' });
     if (key) fire('LPC_' + key, { src: src }, true);
     if (!C.checkoutBase || !t.variantId) { alert(C.notConnected); return; }
-    location.href = C.checkoutBase.replace(/\/$/, '') + '/cart/' + t.variantId + ':1';
+    location.href = __ad(C.checkoutBase.replace(/\/$/, '') + '/cart/' + t.variantId + ':1');
   }
   $('#atc').addEventListener('click', function () { checkout('main'); });
   $('#atc-up').addEventListener('click', function () { pick(C.tiers.length - 1); checkout('upsell'); });

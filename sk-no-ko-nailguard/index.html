@@ -741,6 +741,25 @@ footer .logo .ng{-webkit-text-stroke:0}
 
 <script>window.CFG={"market": "sk_unikatko", "currency": "EUR", "checkoutBase": "https://sk.unikatko.eu", "pixelId": "1880149752512955", "defaultTier": 0, "tiers": [{"qty": 1, "price": 29.99, "variantId": "68195178021046", "title": "1x NAILGUARD · 20 testov", "now": "29,99 €", "was": "", "save": "", "sub": "1,50 € za test", "note": "Prečiarknutá cena = cena za rovnaký počet jednotlivých balení.", "atc": "Pridať do košíka · 29,99 €", "deliv": "Doručenie do <b>1–2 dní</b> · platba na dobierku · + doprava"}, {"qty": 2, "price": 49.98, "variantId": "68195178053814", "title": "2x NAILGUARD · 40 testov", "now": "49,98 €", "was": "59,98 €", "save": "UŠETRÍŠ 10,00 €", "sub": "1,25 € za test", "note": "Prečiarknutá cena = cena za rovnaký počet jednotlivých balení.", "atc": "Pridať do košíka · 49,98 €", "deliv": "Doprava zadarmo, doručenie do <b>1–2 dní</b>"}, {"qty": 3, "price": 62.97, "variantId": "68195178086582", "title": "3x NAILGUARD · 60 testov", "now": "62,97 €", "was": "89,97 €", "save": "UŠETRÍŠ 27,00 €", "sub": "1,05 € za test", "note": "Prečiarknutá cena = cena za rovnaký počet jednotlivých balení.", "atc": "Pridať do košíka · 62,97 €", "deliv": "Doprava zadarmo, doručenie do <b>1–2 dní</b>"}], "notConnected": "Pokladňa zatiaľ nie je pripojená.", "vs": {"em": ["🙈", "🧪"], "name": ["Žiadny test", "Prúžky"]}};</script>
 <script>
+var __AF=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'];
+var __AT=(function(){var s={},n={},K='uk_attr';
+  try{s=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+  if(s.ts&&Date.now()-s.ts>2592e6)s={};
+  try{var q=new URLSearchParams(location.search);
+    __AF.forEach(function(f){var v=q.get(f);if(v)n[f]=v.slice(0,500);});
+    if(n.utm_campaign||n.fbclid){s=n;s.ts=Date.now();}
+    else __AF.forEach(function(f){if(n[f]&&!s[f]){s[f]=n[f];s.ts=s.ts||Date.now();}});
+    if(s.ts)localStorage.setItem(K,JSON.stringify(s));}catch(e){}
+  return s;})();
+function __ad(u){try{
+  var a={},s=__AT,add=function(k,v){u+=(u.indexOf('?')>-1?'&':'?')+k+'='+encodeURIComponent(v);},
+    c=function(n){return decodeURIComponent((document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'');};
+  __AF.forEach(function(f){if(s[f]){a[f]=s[f];add(f,s[f]);}});
+  a._fbc=c('_fbc')||(s.fbclid?'fb.1.'+s.ts+'.'+s.fbclid:'');a._fbp=c('_fbp');a.landing_page=location.pathname;
+  for(var k in a)if(a[k])add('attributes%5B'+k+'%5D',a[k]);
+}catch(e){}return u;}
+</script>
+<script>
 (function () {
   var C = window.CFG, $ = function (s, r) { return (r || document).querySelector(s); },
     $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -779,7 +798,7 @@ footer .logo .ng{-webkit-text-stroke:0}
     fire('InitiateCheckout', { value: t.price, currency: C.currency, num_items: t.qty, content_ids: [String(t.variantId || '')], content_type: 'product' });
     if (key) fire('LPC_' + key, { src: src }, true);
     if (!C.checkoutBase || !t.variantId) { alert(C.notConnected); return; }
-    location.href = C.checkoutBase.replace(/\/$/, '') + '/cart/' + t.variantId + ':1';
+    location.href = __ad(C.checkoutBase.replace(/\/$/, '') + '/cart/' + t.variantId + ':1');
   }
   $('#atc').addEventListener('click', function () { checkout('main'); });
   $('#atc-up').addEventListener('click', function () { pick(C.tiers.length - 1); checkout('upsell'); });
