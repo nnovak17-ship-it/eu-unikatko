@@ -59,8 +59,12 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
 .set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .set div{display:flex;justify-content:center;background:#fff}
-.set img{width:36%;margin:0 -3%}
-.set img:nth-child(2){z-index:1;transform:scale(1.12)}
+.set div button{width:36%;margin:0 -3%;padding:0;border:0;background:none}
+.set div button:nth-child(2){z-index:1;transform:scale(1.12)}
+.set img{width:100%}
+.set .btn{min-height:50px;padding:10px 12px;font-size:17px}
+.lnk{border:0;background:none;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:4px;margin:-10px 0 -8px}
+.set small{color:var(--soft);font-size:15px;text-align:center;margin-top:-4px;line-height:1.3}.set small i{font-style:normal}
 .set h3{font-size:20px;font-weight:700;line-height:1.2}
 .set p{color:var(--soft);font-size:16px;flex:1;line-height:1.4}
 .ghost{min-height:48px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font-weight:700;padding:8px 12px}
@@ -76,11 +80,16 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .book img{mix-blend-mode:multiply;width:78%;margin:0 auto 14px;aspect-ratio:420/629;object-fit:contain}
 .book h3{font-size:19px;line-height:1.2;font-weight:700}
 .book p{color:var(--soft);font-size:16px;line-height:1.4;margin:6px 0 14px;flex:1}
-.book button{min-height:48px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
-.book button:hover{background:var(--deep)}
+.book .add{min-height:48px;position:relative;z-index:1;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
+.book .add:hover{background:var(--deep)}
 .book.on{border-color:var(--red);background:var(--tint)}
-.book.on button{background:var(--ink)}
-.book[hidden]{display:none}
+.book.on .add{background:var(--ink)}
+.book[hidden],[hidden]{display:none!important}
+.inf{border:0;background:none;padding:0;color:inherit;text-align:left;font:inherit;line-height:inherit;hyphens:inherit;width:100%}
+.inf::after{content:"";position:absolute;inset:0}
+.more{display:block;margin-top:6px;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.all{display:block;margin:20px auto 0;min-width:min(320px,100%)}
+.rate{display:flex;gap:8px;align-items:baseline;margin-top:10px;font-weight:600;font-size:15.5px}.rate i{color:var(--sun);font-style:normal}
 
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .get{list-style:none;padding:0;border-top:2px solid var(--ink)}
@@ -116,6 +125,12 @@ button.slot::after{content:"×";position:absolute;top:-7px;right:-7px;width:20px
 .bar .btn{flex:none}
 .btn[disabled]{background:#cdbfbf;cursor:default}
 dialog{border:0;border-radius:14px;max-width:460px;width:calc(100% - 32px);padding:24px;color:var(--ink)}
+#info{max-width:560px;padding:0;max-height:min(88dvh,820px);overflow:hidden}
+#info[open]{display:flex;flex-direction:column}
+#ib{overflow-y:auto;padding:22px 22px 8px;overscroll-behavior:contain}
+.ih{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;align-items:start}.ih h2{font-size:24px;line-height:1.15}.ih p{color:var(--soft);margin-top:8px}
+#ib h3{font-size:19px;margin-top:18px}#ib ul{margin:8px 0 0}#ib li{margin:5px 0}
+.ia{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.ia .btn{margin:0!important}
 dialog::backdrop{background:rgba(30,0,0,.55)}
 dialog ul{padding-left:20px;margin:12px 0}
 dialog .btn{width:100%;margin-top:16px}
@@ -134,16 +149,23 @@ dialog .btn{width:100%;margin-top:16px}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:3px max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
  .band{padding-block:34px}.lead{margin-top:8px}
 }
-@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book button{font-size:16px;line-height:1.15}}
-@media(max-width:430px){.sets{grid-template-columns:minmax(0,1fr)}.set img{width:27%}.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
+@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book .add{font-size:16px;line-height:1.15}}
+@media(max-width:430px){.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
 @media(max-width:400px){.say b{font-size:18px}.bar .btn{padding-inline:11px}}
 @media(max-width:374px){
  .bar .in{gap:8px}.slots{gap:5px}.slot{width:29px;height:46px}button.slot img{height:42px}button.slot::after{right:-5px;width:17px;height:17px;font-size:13px;line-height:16px}
- .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book button{padding:6px}
+ .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book .add{padding:6px}
 }
 @media(max-width:700px) and (max-height:600px){.hero p{font-size:17px;margin:8px 0 12px}.hero small{margin-top:8px}.fan{max-width:26svh}.timer{padding-block:4px;font-size:15px}.timer b{font-size:16px}.top{padding-block:5px;font-size:14px}}
 @media(max-height:480px){.bar{padding-block:6px}.slot{height:44px;width:32px}button.slot img{height:40px}.bar .btn{min-height:44px;padding-block:6px}.fan{max-width:300px}}
 .bar{transition:transform .2s}.bar.off{transform:translateY(110%);visibility:hidden}
+@media(max-width:700px){
+ .sets{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 10px;scroll-padding-inline:max(5vw,16px);gap:12px;scrollbar-width:none}.sets::-webkit-scrollbar{display:none}
+ .set{flex:0 0 min(82%,330px);scroll-snap-align:start}
+ .tier{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 14px}.tier .p{grid-column:2;grid-row:1/3;font-size:28px;margin:0}.tier h3{font-size:19px;grid-column:1;grid-row:1}.tier .e{grid-column:1;grid-row:2;font-size:15px}
+ .tier .n{display:none}.tier.best .n{display:block;grid-column:1/3;margin-top:10px;padding-top:10px}.tier.best .tag{grid-column:1/3;justify-self:start}.tier.best h3{grid-row:2}.tier.best .e{grid-row:3}.tier.best .p{grid-row:2/4}
+ .ih{grid-template-columns:minmax(0,96px) minmax(0,1fr)}.ih h2{font-size:21px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="Tři knihy za 699 Kč"><meta property="og:description" content="Jedna kniha stojí 459 Kč, dvě 629 Kč a tři 699 Kč. Které, to si vybereš ty."><meta property="og:url" content="https://eu.unikatko.com/cz-tri-knihy/"><meta property="og:image" content="https://eu.unikatko.com/cz-tri-knihy/assets/og.jpg">
@@ -161,6 +183,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
   <p>Jedna kniha stojí 459 Kč, dvě 629 Kč a tři 699 Kč. Které, to si vybereš ty.</p>
   <a class="btn" href="#izberi">Vybrat si tři knihy</a>
   <small>Platíš, až když balík držíš v ruce.</small>
+  <div class="rate"><i aria-hidden="true">★</i>93 % zákazníků Unikatko ohodnotilo jako vynikající</div>
  </div>
  <div class="fan">
   <img src="assets/ener.webp" alt="Energie slov" width="420" height="629">
@@ -170,7 +193,21 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  </div>
 </div></header>
 
-<section class="band"><div class="in">
+<section class="band tint" id="izberi"><div class="in">
+ <h2>Nevíš, které tři? Vezmi si hotovou trojici.</h2>
+ <p class="lead">Klikni a jsi rovnou v pokladně. Když ti některá kniha nesedí, vyměň ji.</p>
+ <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band" id="sestavi"><div class="in">
+ <h2>Sestav si vlastní balík</h2>
+ <p class="lead">Kombinuj, jak chceš: jednu pro sebe, jednu pro partnera, jednu jako dárek.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+ <button class="ghost all" id="all" type="button"></button>
+</div></section>
+
+<section class="band tint"><div class="in">
  <h2>Čím víc knih, tím míň stojí každá</h2>
  <div class="tiers">
   <div class="tier"><h3>1 kniha</h3><div class="p">459 Kč</div><div class="e">běžná cena</div><div class="n">V pořádku, pokud opravdu potřebuješ jen jednu.</div></div>
@@ -180,20 +217,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  <p class="ship">Doprava stojí 69 Kč za celý balík, ať je v něm jedna kniha, nebo tři. Při platbě na dobírku se připočte ještě 29 Kč.</p>
 </div></section>
 
-<section class="band tint"><div class="in">
- <h2>Nevíš, které tři? Vezmi si hotovou trojici.</h2>
- <p class="lead">Jeden klik a všechny tři jsou v balíku. Kteroukoli knihu můžeš ještě vyměnit.</p>
- <div class="sets" id="sets"></div>
-</div></section>
-
-<section class="band" id="izberi"><div class="in">
- <h2>Sestav si vlastní balík</h2>
- <p class="lead">Kombinuj, jak chceš: jednu pro sebe, jednu pro partnera, jednu jako dárek.</p>
- <div class="chips" id="chips"></div>
- <div class="grid" id="grid"></div>
-</div></section>
-
-<section class="band tint"><div class="in why">
+<section class="band"><div class="in why">
  <div>
   <h2>Proč můžeme dát třetí knihu za 70 Kč?</h2>
   <p class="lead">Protože balík se třemi knihami nás stojí skoro stejně jako balík s jednou. Kurýr přijede jednou. Krabici balíme jednou. Objednávku vyřídíme jednou.</p>
@@ -234,6 +258,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  <div class="say" id="say" aria-live="polite"></div>
  <button class="btn" id="go" type="button">Objednat</button>
 </div></div>
+<dialog id="info" aria-labelledby="ih"><div id="ib"></div><div class="ia"><button class="btn" type="button" id="iadd"></button><button class="ghost" type="button" id="ix">Zavřít</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="font-size:26px">Přehled objednávky</h2><div id="dt"></div><button class="btn" type="button" id="dx">Zavřít</button></dialog>
 
 <script>
@@ -243,6 +268,14 @@ const C={
  "end": null,
  "cc": "CZ",
  "live": true,
+ "slug": "cz-tri-knihy",
+ "iso": "CZK",
+ "val": [
+  0,
+  459.0,
+  629.0,
+  699.0
+ ],
  "shop": "https://cz.unikatko.eu",
  "price": [
   "",
@@ -272,6 +305,10 @@ const C={
   "swap": "Vyměnit poslední",
   "rm": "Odebrat",
   "gift": "Dárek: plán „Od čtení k návyku“",
+  "edit": "Vyměnit knihu",
+  "more": "Co je v knize",
+  "inb": "V knize najdeš",
+  "bonh": "Bonusy ke knize",
   "day": "d",
   "ended": "Nabídka skončila."
  },
@@ -345,164 +382,405 @@ const C={
    "v": 57661997384028,
    "c": "rodina",
    "t": "Revoluční metoda pro poslušnost dětí",
-   "d": "Dítě poslouchá bez křiku, trestů a hádek. Plán na 28 dní."
+   "d": "Dítě poslouchá bez křiku, trestů a hádek. Plán na 28 dní.",
+   "in": [
+    "28denní plán, jeden krok denně, žádná teorie",
+    "Co říct místo „kolikrát ti to mám opakovat\" — ráno, večer i u večeře",
+    "Jak ukončit konflikt v první minutě, dřív než se rozjede scénář",
+    "3 věty, díky kterým děti začnou poslouchat napoprvé",
+    "Kontraintuitivní pravda: poslušnost nevzniká z trestu — vzniká z předvídatelnosti"
+   ],
+   "bo": [
+    "Tisknutelný plán 28 dnů",
+    "Seznam „stop frází\" do kapsy",
+    "Kapitola o sourozeneckých hádkách"
+   ]
   },
   {
    "k": "femme",
    "v": 53986583085404,
    "c": "vztahy",
    "t": "Probuďte svou vnitřní Femme Fatale",
-   "d": "Řeč těla, charisma a jistota ženy, kterou nikdo nepřehlédne."
+   "d": "Řeč těla, charisma a jistota ženy, kterou nikdo nepřehlédne.",
+   "in": [
+    "Jak svádět a stát se snem každého muže",
+    "Jak si vybudovat sebevědomí a osvobodit svou vnitřní Femme Fatale",
+    "Jak zanechat nezapomenutelný dojem na ostatních"
+   ],
+   "bo": []
   },
   {
    "k": "sparta",
    "v": 59649607434588,
    "c": "sebe",
    "t": "Mysli jako Sparťan",
-   "d": "Disciplína a ocelová vůle na dny, kdy by se ti chtělo odkládat."
+   "d": "Disciplína a ocelová vůle na dny, kdy by se ti chtělo odkládat.",
+   "in": [
+    "21denní sparťanská výzva",
+    "Jak porazit odkládání",
+    "Ocelová mysl pod tlakem",
+    "Tělo jako základ vůle",
+    "Neúspěch jako trénink, ne konec"
+   ],
+   "bo": [
+    "Sparťanský ranní rituál",
+    "Deník disciplíny na 90 dní",
+    "Trénink bez nářadí: 4 týdny",
+    "25 sparťanských pravidel"
+   ]
   },
   {
    "k": "pizza",
    "v": 57008649273692,
    "c": "rodina",
    "t": "Dokonalá pizza",
-   "d": "Křupavé těsto a nadýchaný okraj z obyčejné domácí trouby."
+   "d": "Křupavé těsto a nadýchaný okraj z obyčejné domácí trouby.",
+   "in": [
+    "Dokonale křupavé těsto",
+    "Tajné fermentační techniky",
+    "Výběr špičkových surovin",
+    "Profesionální výsledky v běžné troubě"
+   ],
+   "bo": [
+    "Návod na přípravu domácí rajčatové omáčky",
+    "Kontrolní seznam pro nákup těch nejlepších surovin",
+    "10 nejoblíbenějších dezertních pizz pro milovníky sladkého"
+   ]
   },
   {
    "k": "izbiram",
    "v": 59244208882012,
    "c": "sebe",
    "t": "Dala jsem vše, teď si vybírám sebe",
-   "d": "Pro ženy, které už unavuje, že všichni ostatní jsou na prvním místě."
+   "d": "Pro ženy, které už unavuje, že všichni ostatní jsou na prvním místě.",
+   "in": [
+    "Únava, kterou nikdo nevidí",
+    "Proč pořád zachraňuješ ostatní",
+    "Hranice nejsou sobectví",
+    "Jak znovu slyšet sebe",
+    "Den, kdy si vybereš sebe"
+   ],
+   "bo": [
+    "21denní plán návratu k sobě",
+    "Průvodce hranicemi: 30 vět",
+    "Kartičky pro ranní a večerní reflexi",
+    "Pracovní sešit: moje energie, můj čas, moje hranice"
+   ]
   },
   {
    "k": "kuzki",
    "v": 59481561596252,
    "c": "zvirata",
    "t": "Pejsci, kteří mění životy",
-   "d": "Skutečné příběhy a věda o tom, proč nás pes uklidní."
+   "d": "Skutečné příběhy a věda o tom, proč nás pes uklidní.",
+   "in": [
+    "Věda za klidem",
+    "Stres a úzkost",
+    "Děti a psi",
+    "Méně osamělosti",
+    "Tvůj první krok"
+   ],
+   "bo": [
+    "30denní deník zklidnění s pejskem",
+    "Jak vybrat správného pejska pro sebe",
+    "Kartičky cvičení na zklidnění s pejskem",
+    "Příručka pro rodiče: děti a psi"
+   ]
   },
   {
    "k": "disci",
    "v": 56658304434524,
    "c": "sebe",
    "t": "Disciplína, která mění vše",
-   "d": "Malá denní rozhodnutí místo odkládání. Systém, který vydrží."
+   "d": "Malá denní rozhodnutí místo odkládání. Systém, který vydrží.",
+   "in": [
+    "Dokonalou kontrolu: Naučte se, jak říkat „ne“ věcem, které vás brzdí",
+    "Trvalé výsledky: Zjistěte, proč jsou malé každodenní volby silnější než velké zvraty",
+    "Více času: Díky lepší disciplíně práci uděláte rychleji a budete mít více času na to, co milujete",
+    "Větší sebedůvěru: Když začnete plnit sliby, které jste dali sami sobě, vaše sebedůvěra poroste"
+   ],
+   "bo": [
+    "50 zdravých návyků",
+    "Video průvodce: Jak překonat odkládání za 5 minut"
+   ]
   },
   {
    "k": "pripad",
    "v": 60100974510428,
    "c": "volno",
    "t": "Záhada u jezera",
-   "d": "Zasněžený penzion, sedm hostů a jeden, který nesešel ke snídani."
+   "d": "Zasněžený penzion, sedm hostů a jeden, který nesešel ke snídani.",
+   "in": [
+    "Noc, kdy napadl sníh",
+    "Host, který nesešel ke snídani",
+    "Sedm hostů, sedm tajemství",
+    "Zakázané vyšetřování",
+    "Stopy, které máš i ty"
+   ],
+   "bo": [
+    "Spis případu",
+    "Vyřeš to dřív než Vilma",
+    "Vilmin první případ",
+    "Otázky pro čtenářský klub"
+   ]
   },
   {
    "k": "ener",
    "v": 55732913930588,
    "c": "sebe",
    "t": "Energie slov",
-   "d": "Jak tvoje slova a myšlenky mění tvoje emoce i vztahy."
+   "d": "Jak tvoje slova a myšlenky mění tvoje emoce i vztahy.",
+   "in": [
+    "Jak tvé myšlenky a slova vytvářejí emoční vibraci, kterou cítí i ostatní",
+    "Jak změnit vnitřní dialog a přitáhnout více pozitivních zkušeností",
+    "Jak pomocí řeči těla a tónu hlasu ovlivnit vztahy",
+    "Jak manifestovat klid, sebevědomí a úspěch silou slov"
+   ],
+   "bo": [
+    "Deník pozitivních myšlenek",
+    "Průvodce „Slova, která léčí“",
+    "Mini meditace pro sílu řeči a myšlenek"
+   ]
   },
   {
    "k": "kriza",
    "v": 57009000612188,
    "c": "volno",
    "t": "Krizový plán",
-   "d": "Jak udržet rodinu v bezpečí, když vypadne proud nebo zásobování."
+   "d": "Jak udržet rodinu v bezpečí, když vypadne proud nebo zásobování.",
+   "in": [
+    "Naprostý klid a vnitřní pohodu",
+    "Nejvyšší úroveň bezpečí pro vaši rodinu",
+    "Odborné znalosti o základních zdrojích"
+   ],
+   "bo": [
+    "Základy první pomoci v extrémních podmínkách",
+    "Kontrolní seznam: Kompletní 72hodinová nouzová taška",
+    "Video průvodce: Jak najít a vyčistit vodu za 5 minut"
+   ]
   },
   {
    "k": "macka",
    "v": 60099440968028,
    "c": "zvirata",
    "t": "Kočičí řeč",
-   "d": "Co ti kočka říká ocasem, ušima a mňoukáním a jak jí odpovědět."
+   "d": "Co ti kočka říká ocasem, ušima a mňoukáním a jak jí odpovědět.",
+   "in": [
+    "Ocas, uši, oči a vousky: slovník beze slov",
+    "Předení a mňoukání: co ti chce říct",
+    "Pracičky, „dárky“ a honičky ve tři ráno",
+    "Rozdrápaný gauč a „nehody“ mimo záchodek",
+    "Důvěra, hra a klidný domov"
+   ],
+   "bo": [
+    "Slovník kočičí řeči na lednici",
+    "21 her, které si tvoje kočka zamiluje",
+    "Kontrolní seznam bezpečného domova",
+    "Deník tvé kočky"
+   ]
   },
   {
    "k": "mama",
    "v": 57008989831516,
    "c": "rodina",
    "t": "Klidná máma",
-   "d": "Jak vychovávat s větším klidem, i když je toho na tebe moc."
+   "d": "Jak vychovávat s větším klidem, i když je toho na tebe moc.",
+   "in": [
+    "Dokonalou kontrolu emocí",
+    "Hluboké a neochvějné pouto s dítětem",
+    "Domov bez neustálých hádek",
+    "Okamžité nástroje pro krizové situace"
+   ],
+   "bo": [
+    "Pracovní sešit: Můj deník klidné výchovy",
+    "Audio meditace: 5 minut pro rychlé zklidnění maminky",
+    "Kontrolní seznam: Klidná ranní rutina bez spěchu"
+   ]
   },
   {
    "k": "detektiv",
    "v": 60100152590684,
    "c": "rodina",
    "t": "Malý detektiv",
-   "d": "60 záhad pro děti od 8 do 12 let, u kterých mobil zůstane na stole."
+   "d": "60 záhad pro děti od 8 do 12 let, u kterých mobil zůstane na stole.",
+   "in": [
+    "60 případů ze světa dětí",
+    "Tři úrovně: od začátečníka po mistra",
+    "Jak přemýšlí opravdový detektiv",
+    "Stopy, otázky a řešení vzadu",
+    "Společný čas bez obrazovky"
+   ],
+   "bo": [
+    "Detektivní průkaz a diplom",
+    "Arch tajných kódů",
+    "Rodinný detektivní večer",
+    "20 případů navíc"
+   ]
   },
   {
    "k": "preboli",
    "v": 59449013076316,
    "c": "vztahy",
    "t": "Jak překonat svého ex",
-   "d": "Průvodce srdcem a myslí, když na něj nejde přestat myslet."
+   "d": "Průvodce srdcem a myslí, když na něj nejde přestat myslet.",
+   "in": [
+    "Prvních 30 dní",
+    "Konec nočního přemítání",
+    "Už žádné „napíšu mu ještě jednou“",
+    "Sebevědomí zpátky",
+    "Nový začátek"
+   ],
+   "bo": [
+    "30denní plán zotavení",
+    "Kartičky na chvíle, kdy bys mu napsala",
+    "Deník nového začátku",
+    "Pracovní sešit: co chci v dalším vztahu"
+   ]
   },
   {
    "k": "airfry",
    "v": 60099450339676,
    "c": "rodina",
    "t": "Kuchařka pro air fryer",
-   "d": "150 jednoduchých receptů. Rychle, křupavě a s méně tuku."
+   "d": "150 jednoduchých receptů. Rychle, křupavě a s méně tuku.",
+   "in": [
+    "Přesná teplota a čas u každého receptu",
+    "Od snídaně po dezert",
+    "Zelenina, přílohy a slané dobroty",
+    "Mražená jídla konečně tak, jak mají být",
+    "Chyby, které kazí jídlo — a rychlé čištění"
+   ],
+   "bo": [
+    "Tabulka teplot a časů pro 100 potravin",
+    "14denní jídelníček pro air fryer",
+    "Nákupní seznam: co mít vždycky doma",
+    "20 dezertů z air fryeru"
+   ]
   },
   {
    "k": "konji",
    "v": 59244203213148,
    "c": "zvirata",
    "t": "Koně, kteří mění životy",
-   "d": "Skutečné příběhy a věda o klidu, který najdeš vedle koně."
+   "d": "Skutečné příběhy a věda o klidu, který najdeš vedle koně.",
+   "in": [
+    "Věda za klidem",
+    "Kůň jako zrcadlo",
+    "Děti a koně",
+    "Sebevědomí u 600 kilogramů",
+    "Tvůj první krok"
+   ],
+   "bo": [
+    "30denní deník zklidnění",
+    "Jak vybrat středisko hipoterapie",
+    "Kartičky dechových cvičení",
+    "Příručka pro rodiče"
+   ]
   },
   {
    "k": "tajne",
    "v": 57008322052444,
    "c": "vztahy",
    "t": "Tajemství svádění",
-   "d": "Pro muže: začni rozhovor beze strachu z odmítnutí a veď ho dál."
+   "d": "Pro muže: začni rozhovor beze strachu z odmítnutí a veď ho dál.",
+   "in": [
+    "Nepřemožitelné sebevědomí",
+    "Mistrovství v řeči těla",
+    "Dokonalá kontrola nad konverzací",
+    "Hluboké porozumění ženské psychologii",
+    "Rychlé a trvalé výsledky"
+   ],
+   "bo": [
+    "Příručka: Tajemství dopisování a SMS svádění",
+    "První rande",
+    "Kontrolní seznam: Mužský styl a upravenost pro větší úspěch"
+   ]
   },
   {
    "k": "psirec",
    "v": 60100159799644,
    "c": "zvirata",
    "t": "Psí řeč",
-   "d": "Co ti pes říká ocasem, ušima a štěkáním a jak mu odpovědět."
+   "d": "Co ti pes říká ocasem, ušima a štěkáním a jak mu odpovědět.",
+   "in": [
+    "Ocas, uši, oči a postoj: slovník beze slov",
+    "Štěkání, vrčení a tiché signály klidu",
+    "Tahání na vodítku, vyskakování a štěkání u dveří",
+    "Rozkousané boty, díry na zahradě a „stín“ až do koupelny",
+    "Hry pro hlavu, děti a důvěra"
+   ],
+   "bo": [
+    "Slovník psí řeči na lednici",
+    "21 her pro bystrou psí hlavu",
+    "Kontrolní seznam signálů stresu",
+    "Deník tvého psa"
+   ]
   },
   {
    "k": "mozog",
    "v": 60100168581468,
    "c": "sebe",
    "t": "Trénink paměti",
-   "d": "200 hádanek a cvičení velkým písmem. Stačí 10 minut denně."
+   "d": "200 hádanek a cvičení velkým písmem. Stačí 10 minut denně.",
+   "in": [
+    "Slovní hádanky: přesmyčky, chybějící písmena a osmisměrky",
+    "Čísla a logika bez kalkulačky",
+    "Cvičení paměti na každý den",
+    "Doplň přísloví: „Kdo jinému jámu kopá…“",
+    "Kvízy o Česku: písničky, místa a zvyky"
+   ],
+   "bo": [
+    "30denní tréninkový kalendář",
+    "Kartičky na rodinný kvízový večer",
+    "Deník „Moje vzpomínky“",
+    "50 hádanek navíc"
+   ]
   },
   {
    "k": "stroje",
    "v": 60099446014300,
    "c": "volno",
    "t": "Stroje, které rozhodly válku",
-   "d": "30 příběhů z druhé světové války, od Enigmy po T-34."
+   "d": "30 příběhů z druhé světové války, od Enigmy po T-34.",
+   "in": [
+    "Tanky, které změnily bojiště",
+    "Souboj na obloze: Spitfire, Bf 109, Mustang a B-17",
+    "Enigma a luštitelé šifer",
+    "Radar a V-2: vynálezy, které předběhly svou dobu",
+    "Ponorky, letadlové lodě, Jeep a Kaťuša"
+   ],
+   "bo": [
+    "Atlas 12 klíčových bitev",
+    "Časová osa války 1939–1945",
+    "Kvíz: 100 otázek pro milovníky historie",
+    "Karty strojů"
+   ]
   }
  ]
 };
 const B=C.books,$=i=>document.getElementById(i),by=k=>B.find(b=>b.k===k),src=k=>`assets/${k}.webp`,T=C.t;
 const KEY='paket-'+C.cc;
-let pick=[],cat='*';
+let pick=[],cat='*',open=false,cur='';const FEW=8;
 try{pick=JSON.parse(sessionStorage.getItem(KEY)||'[]').filter(by).slice(0,3)}catch{}
 const pre=(new URLSearchParams(location.search).get('knjiga')||'').toLowerCase();
 if(by(pre)&&!pick.includes(pre)&&pick.length<3)pick=[pre,...pick];
 
-$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy">`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="ghost" type="button" data-set="${i}">${T.all}</button></div>`).join('');
+$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<button type="button" data-info="${x}" aria-label="${T.more}: ${by(x).t}"><img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy"></button>`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="btn" type="button" data-set="${i}">${T.all}</button><small>${T.say3}</small><button class="lnk" type="button" data-edit="${i}">${T.edit}</button></div>`).join('');
 $('chips').innerHTML=C.cats.map(([k,t])=>`<button type="button" data-cat="${k}">${t}</button>`).join('');
-$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3>${b.t}</h3><p>${b.d}</p><button type="button" data-add="${b.k}"></button></article>`).join('');
+$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3><button class="inf" type="button" data-info="${b.k}">${b.t}</button></h3><p>${b.d}<span class="more">${T.more}</span></p><button class="add" type="button" data-add="${b.k}"></button></article>`).join('');
 
 let heroSeen=true;const bar=()=>document.querySelector('.bar').classList.toggle('off',!pick.length&&heroSeen);
+const lab=k=>pick.includes(k)?T.rm:[T.add0,T.add1,T.add2,T.swap][pick.length];
 const draw=()=>{
  const n=pick.length;
  document.querySelectorAll('.book').forEach(e=>{
-  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('button');
-  e.hidden=cat!=='*'&&b.c!==cat;e.classList.toggle('on',on);
-  btn.textContent=on?T.rm:[T.add0,T.add1,T.add2,T.swap][n];
+  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('.add');
+  e.hidden=cat!=='*'?b.c!==cat:!open&&!on&&B.indexOf(b)>=FEW;e.classList.toggle('on',on);
+  btn.textContent=lab(e.dataset.k);
   btn.setAttribute('aria-label',btn.textContent+': '+b.t);
  });
  document.querySelectorAll('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
+ $('all').hidden=open||cat!=='*'||B.length<=FEW;
  $('slots').innerHTML=[0,1,2].map(i=>pick[i]?`<button class="slot" type="button" data-rm="${pick[i]}" aria-label="${T.rm}: ${by(pick[i]).t}"><img src="${src(pick[i])}" alt=""></button>`:`<div class="slot">${i+1}</div>`).join('');
  $('say').innerHTML=n?`<b>${C.price[n]}</b><span class="${n<3?'nudge':''}">${T['say'+n]}</span>`:`<span>${T.say0}</span>`;
  $('go').disabled=!n||(C.end&&Date.now()>=Date.parse(C.end));bar();
@@ -515,27 +793,49 @@ const tick=()=>{
  const d=Math.floor(s/86400);$('tb').textContent=(d?d+'\u00a0'+T.day+' ':'')+[s%86400/3600,s%3600/60,s%60].map(x=>z(Math.floor(x))).join(':');
 };
 const tid=C.end&&setInterval(tick,1000);if(C.end)tick();
-const toggle=k=>{pick=pick.includes(k)?pick.filter(x=>x!==k):pick.length===3?[...pick.slice(0,2),k]:[...pick,k];draw()};
+const toggle=k=>{const add=!pick.includes(k);pick=add?pick.length===3?[...pick.slice(0,2),k]:[...pick,k]:pick.filter(x=>x!==k);draw();if(add)track('AddToCart')};
+const track=e=>{try{fbq('track',e,{content_name:C.slug,content_type:'product',num_items:pick.length,value:C.val[pick.length],currency:C.iso})}catch{}};
+const cookie=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';
 const url=()=>{
  const q=new URLSearchParams(location.search),n=pick.length;q.delete('knjiga');
+ const at={},id=q.get('fbclid');for(const k of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'])at[k]=q.get(k);
+ at._fbc=cookie('_fbc')||(id?`fb.1.${Date.now()}.${id}`:'');at._fbp=cookie('_fbp');at.landing_page=location.pathname;
+ for(const k in at)if(at[k])q.set(`attributes[${k}]`,at[k]);
  if(C.code[n])q.set('discount',C.code[n]);
  q.set('attributes[Ponudba]',n===3?'3 knjige + darilo':n===2?'2 knjigi':'1 knjiga');
  return `${C.shop}/cart/${pick.map(k=>by(k).v+':1').join(',')}?${q}`;
 };
+const buy=t=>{
+ if(C.live){t.disabled=true;track('InitiateCheckout');location.href=url();setTimeout(()=>t.disabled=false,4000);return}
+ $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
+ $('dt').dataset.url=url();$('dlg').showModal();
+};
+const info=k=>{
+ const b=by(k),l=(h,x)=>x&&x.length?`<h3>${h}</h3><ul>${x.map(s=>`<li>${s}</li>`).join('')}</ul>`:'';cur=k;
+ $('ib').innerHTML=`<div class="ih"><img src="${src(k)}" alt="" width="420" height="629"><div><h2 id="ih">${b.t}</h2><p>${b.d}</p></div></div>${l(T.inb,b.in)}${l(T.bonh,b.bo)}`;
+ $('iadd').textContent=lab(k);history.pushState({knjiga:k},'');$('info').showModal();$('ib').scrollTop=0;
+};
+const shut=()=>{if(history.state&&history.state.knjiga)history.back();else $('info').close()};
+addEventListener('popstate',()=>{if($('info').open)$('info').close()});
+$('info').addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('info').addEventListener('click',e=>{if(e.target===$('info'))shut()});
+addEventListener('pageshow',e=>{if(e.persisted){document.querySelectorAll('button[disabled]').forEach(b=>b.disabled=false);draw()}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.add)toggle(d.add);
  else if(d.rm)toggle(d.rm);
  else if(d.cat){cat=d.cat;draw()}
- else if(d.set){pick=[...C.sets[d.set][2]];draw()}
+ else if(d.info)info(d.info);
+ else if(d.set){pick=[...C.sets[d.set][2]];draw();buy(t)}
+ else if(d.edit){pick=[...C.sets[d.edit][2]];draw();$('sestavi').scrollIntoView()}
+ else if(t.id==='all'){open=true;draw()}
+ else if(t.id==='iadd'){toggle(cur);shut()}
+ else if(t.id==='ix')shut();
  else if(t.id==='dx')$('dlg').close();
- else if(t.id==='go'){
-  if(C.live){t.disabled=true;try{fbq('track','InitiateCheckout',{content_name:'cz-tri-knihy',content_type:'product',num_items:pick.length,value:[0, 459.0, 629.0, 699.0][pick.length],currency:'CZK'})}catch{}location.href=url();setTimeout(()=>t.disabled=false,4000);return}
-  $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
-  $('dt').dataset.url=url();$('dlg').showModal();
- }
+ else if(t.id==='go')buy(t);
 });
+$('all').textContent=C.cats[0][1]+' ('+B.length+')';
 draw();
 new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;bar()}).observe(document.querySelector('.hero .btn'));
 }

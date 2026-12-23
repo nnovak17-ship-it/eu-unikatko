@@ -59,8 +59,12 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
 .set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .set div{display:flex;justify-content:center;background:#fff}
-.set img{width:36%;margin:0 -3%}
-.set img:nth-child(2){z-index:1;transform:scale(1.12)}
+.set div button{width:36%;margin:0 -3%;padding:0;border:0;background:none}
+.set div button:nth-child(2){z-index:1;transform:scale(1.12)}
+.set img{width:100%}
+.set .btn{min-height:50px;padding:10px 12px;font-size:17px}
+.lnk{border:0;background:none;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:4px;margin:-10px 0 -8px}
+.set small{color:var(--soft);font-size:15px;text-align:center;margin-top:-4px;line-height:1.3}.set small i{font-style:normal}
 .set h3{font-size:20px;font-weight:700;line-height:1.2}
 .set p{color:var(--soft);font-size:16px;flex:1;line-height:1.4}
 .ghost{min-height:48px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font-weight:700;padding:8px 12px}
@@ -76,11 +80,16 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .book img{mix-blend-mode:multiply;width:78%;margin:0 auto 14px;aspect-ratio:420/629;object-fit:contain}
 .book h3{font-size:19px;line-height:1.2;font-weight:700}
 .book p{color:var(--soft);font-size:16px;line-height:1.4;margin:6px 0 14px;flex:1}
-.book button{min-height:48px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
-.book button:hover{background:var(--deep)}
+.book .add{min-height:48px;position:relative;z-index:1;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
+.book .add:hover{background:var(--deep)}
 .book.on{border-color:var(--red);background:var(--tint)}
-.book.on button{background:var(--ink)}
-.book[hidden]{display:none}
+.book.on .add{background:var(--ink)}
+.book[hidden],[hidden]{display:none!important}
+.inf{border:0;background:none;padding:0;color:inherit;text-align:left;font:inherit;line-height:inherit;hyphens:inherit;width:100%}
+.inf::after{content:"";position:absolute;inset:0}
+.more{display:block;margin-top:6px;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.all{display:block;margin:20px auto 0;min-width:min(320px,100%)}
+.rate{display:flex;gap:8px;align-items:baseline;margin-top:10px;font-weight:600;font-size:15.5px}.rate i{color:var(--sun);font-style:normal}
 
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .get{list-style:none;padding:0;border-top:2px solid var(--ink)}
@@ -116,6 +125,12 @@ button.slot::after{content:"×";position:absolute;top:-7px;right:-7px;width:20px
 .bar .btn{flex:none}
 .btn[disabled]{background:#cdbfbf;cursor:default}
 dialog{border:0;border-radius:14px;max-width:460px;width:calc(100% - 32px);padding:24px;color:var(--ink)}
+#info{max-width:560px;padding:0;max-height:min(88dvh,820px);overflow:hidden}
+#info[open]{display:flex;flex-direction:column}
+#ib{overflow-y:auto;padding:22px 22px 8px;overscroll-behavior:contain}
+.ih{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;align-items:start}.ih h2{font-size:24px;line-height:1.15}.ih p{color:var(--soft);margin-top:8px}
+#ib h3{font-size:19px;margin-top:18px}#ib ul{margin:8px 0 0}#ib li{margin:5px 0}
+.ia{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.ia .btn{margin:0!important}
 dialog::backdrop{background:rgba(30,0,0,.55)}
 dialog ul{padding-left:20px;margin:12px 0}
 dialog .btn{width:100%;margin-top:16px}
@@ -134,16 +149,23 @@ dialog .btn{width:100%;margin-top:16px}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:3px max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
  .band{padding-block:34px}.lead{margin-top:8px}
 }
-@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book button{font-size:16px;line-height:1.15}}
-@media(max-width:430px){.sets{grid-template-columns:minmax(0,1fr)}.set img{width:27%}.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
+@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book .add{font-size:16px;line-height:1.15}}
+@media(max-width:430px){.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
 @media(max-width:400px){.say b{font-size:18px}.bar .btn{padding-inline:11px}}
 @media(max-width:374px){
  .bar .in{gap:8px}.slots{gap:5px}.slot{width:29px;height:46px}button.slot img{height:42px}button.slot::after{right:-5px;width:17px;height:17px;font-size:13px;line-height:16px}
- .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book button{padding:6px}
+ .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book .add{padding:6px}
 }
 @media(max-width:700px) and (max-height:600px){.hero p{font-size:17px;margin:8px 0 12px}.hero small{margin-top:8px}.fan{max-width:26svh}.timer{padding-block:4px;font-size:15px}.timer b{font-size:16px}.top{padding-block:5px;font-size:14px}}
 @media(max-height:480px){.bar{padding-block:6px}.slot{height:44px;width:32px}button.slot img{height:40px}.bar .btn{min-height:44px;padding-block:6px}.fan{max-width:300px}}
 .bar{transition:transform .2s}.bar.off{transform:translateY(110%);visibility:hidden}
+@media(max-width:700px){
+ .sets{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 10px;scroll-padding-inline:max(5vw,16px);gap:12px;scrollbar-width:none}.sets::-webkit-scrollbar{display:none}
+ .set{flex:0 0 min(82%,330px);scroll-snap-align:start}
+ .tier{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 14px}.tier .p{grid-column:2;grid-row:1/3;font-size:28px;margin:0}.tier h3{font-size:19px;grid-column:1;grid-row:1}.tier .e{grid-column:1;grid-row:2;font-size:15px}
+ .tier .n{display:none}.tier.best .n{display:block;grid-column:1/3;margin-top:10px;padding-top:10px}.tier.best .tag{grid-column:1/3;justify-self:start}.tier.best h3{grid-row:2}.tier.best .e{grid-row:3}.tier.best .p{grid-row:2/4}
+ .ih{grid-template-columns:minmax(0,96px) minmax(0,1fr)}.ih h2{font-size:21px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="Trzy książki za 134,99 zł"><meta property="og:description" content="Jedna książka kosztuje 89,99 zł, dwie 119,99 zł, a trzy 134,99 zł. Które, wybierasz ty."><meta property="og:url" content="https://eu.unikatko.com/pl-trzy-ksiazki/"><meta property="og:image" content="https://eu.unikatko.com/pl-trzy-ksiazki/assets/og.jpg">
@@ -161,6 +183,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
   <p>Jedna książka kosztuje 89,99 zł, dwie 119,99 zł, a trzy 134,99 zł. Które, wybierasz ty.</p>
   <a class="btn" href="#izberi">Wybieram trzy książki</a>
   <small>Płacisz dopiero, gdy trzymasz paczkę w rękach.</small>
+  <div class="rate"><i aria-hidden="true">★</i>93% klientów oceniło Unikatko jako doskonałe</div>
  </div>
  <div class="fan">
   <img src="assets/neuklonljiv.webp" alt="Niezłomny umysł" width="420" height="629">
@@ -170,7 +193,21 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  </div>
 </div></header>
 
-<section class="band"><div class="in">
+<section class="band tint" id="izberi"><div class="in">
+ <h2>Nie wiesz, które trzy? Weź gotowy zestaw.</h2>
+ <p class="lead">Jedno kliknięcie i przechodzisz do kasy. Jeśli któraś książka ci nie pasuje, wymień ją.</p>
+ <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band" id="sestavi"><div class="in">
+ <h2>Ułóż własny zestaw</h2>
+ <p class="lead">Mieszaj dowolnie: jedna dla siebie, jedna dla partnera, jedna na prezent.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+ <button class="ghost all" id="all" type="button"></button>
+</div></section>
+
+<section class="band tint"><div class="in">
  <h2>Im więcej książek, tym taniej wychodzi każda</h2>
  <div class="tiers">
   <div class="tier"><h3>1 książka</h3><div class="p">89,99 zł</div><div class="e">zwykła cena</div><div class="n">W porządku, jeśli naprawdę potrzebujesz tylko jednej.</div></div>
@@ -180,20 +217,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  <p class="ship">Dostawa kosztuje 11,99 zł za całą paczkę, bez względu na to, czy jest w niej jedna książka, czy trzy. Przy płatności za pobraniem dochodzi jeszcze 7,99 zł.</p>
 </div></section>
 
-<section class="band tint"><div class="in">
- <h2>Nie wiesz, które trzy? Weź gotowy zestaw.</h2>
- <p class="lead">Jedno kliknięcie i wszystkie trzy są w paczce. Każdą książkę możesz jeszcze wymienić.</p>
- <div class="sets" id="sets"></div>
-</div></section>
-
-<section class="band" id="izberi"><div class="in">
- <h2>Ułóż własny zestaw</h2>
- <p class="lead">Mieszaj dowolnie: jedna dla siebie, jedna dla partnera, jedna na prezent.</p>
- <div class="chips" id="chips"></div>
- <div class="grid" id="grid"></div>
-</div></section>
-
-<section class="band tint"><div class="in why">
+<section class="band"><div class="in why">
  <div>
   <h2>Dlaczego możemy dać trzecią książkę za 15 zł?</h2>
   <p class="lead">Bo paczka z trzema książkami kosztuje nas prawie tyle samo co paczka z jedną. Kurier przyjeżdża raz. Karton pakujemy raz. Zamówienie obsługujemy raz.</p>
@@ -234,6 +258,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  <div class="say" id="say" aria-live="polite"></div>
  <button class="btn" id="go" type="button">Zamawiam</button>
 </div></div>
+<dialog id="info" aria-labelledby="ih"><div id="ib"></div><div class="ia"><button class="btn" type="button" id="iadd"></button><button class="ghost" type="button" id="ix">Zamknij</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="font-size:26px">Podsumowanie zamówienia</h2><div id="dt"></div><button class="btn" type="button" id="dx">Zamknij</button></dialog>
 
 <script>
@@ -243,6 +268,14 @@ const C={
  "end": null,
  "cc": "PL",
  "live": true,
+ "slug": "pl-trzy-ksiazki",
+ "iso": "PLN",
+ "val": [
+  0,
+  89.99,
+  119.99,
+  134.99
+ ],
  "shop": "https://pl.unikatko.eu",
  "price": [
   "",
@@ -272,6 +305,10 @@ const C={
   "swap": "Zamień ostatnią",
   "rm": "Usuń",
   "gift": "Prezent: plan „Od czytania do nawyku”",
+  "edit": "Wymień książkę",
+  "more": "Co jest w książce",
+  "inb": "W książce znajdziesz",
+  "bonh": "Bonusy do książki",
   "day": "d",
   "ended": "Oferta się skończyła."
  },
@@ -341,164 +378,409 @@ const C={
    "v": 55108591649091,
    "c": "kuchnia",
    "t": "Książka kucharska do air fryera",
-   "d": "150 prostych przepisów. Koniec z samymi frytkami."
+   "d": "150 prostych przepisów. Koniec z samymi frytkami.",
+   "in": [
+    "Dokładna temperatura i czas przy każdym przepisie",
+    "Od śniadania po deser",
+    "Warzywa, dodatki i słone przekąski",
+    "Mrożonki wreszcie takie, jakie powinny być",
+    "Błędy, które psują jedzenie — i szybkie czyszczenie"
+   ],
+   "bo": [
+    "Tabela temperatur i czasów dla 100 produktów",
+    "14-dniowy jadłospis z air fryera",
+    "Lista zakupów: co zawsze mieć w domu",
+    "20 deserów z air fryera"
+   ]
   },
   {
    "k": "kuzki",
    "v": 54906558153027,
    "c": "zwierzeta",
    "t": "Psy, które zmieniają życie",
-   "d": "Prawdziwe historie i nauka o tym, dlaczego pies nas uspokaja."
+   "d": "Prawdziwe historie i nauka o tym, dlaczego pies nas uspokaja.",
+   "in": [
+    "Nauka stojąca za spokojem",
+    "Stres i lęk",
+    "Dzieci i psy",
+    "Mniej samotności",
+    "Twój pierwszy krok"
+   ],
+   "bo": [
+    "30-dniowy dziennik wyciszenia z pieskiem",
+    "Jak wybrać odpowiedniego pieska dla siebie",
+    "Karty ćwiczeń wyciszających z pieskiem",
+    "Poradnik dla rodziców: dzieci i psy"
+   ]
   },
   {
    "k": "izbiram",
    "v": 54886934053187,
    "c": "siebie",
    "t": "Dałam wszystko, teraz wybieram siebie",
-   "d": "Dla kobiet, które mają dość tego, że wszyscy inni są zawsze na pierwszym miejscu."
+   "d": "Dla kobiet, które mają dość tego, że wszyscy inni są zawsze na pierwszym miejscu.",
+   "in": [
+    "Zmęczenie, którego nikt nie widzi",
+    "Dlaczego zawsze ratujesz wszystkich innych",
+    "Granice to nie egoizm",
+    "Jak znowu usłyszeć siebie",
+    "Dzień, w którym wybierasz siebie"
+   ],
+   "bo": [
+    "21-dniowy plan powrotu do siebie",
+    "Przewodnik po granicach: 30 zdań",
+    "Karty porannej i wieczornej refleksji",
+    "Zeszyt ćwiczeń: moja energia, mój czas, moje granice"
+   ]
   },
   {
    "k": "disci",
    "v": 54169062375747,
    "c": "siebie",
    "t": "Dyscyplina, która zmienia wszystko",
-   "d": "Małe codzienne decyzje zamiast odkładania na później. System, który działa."
+   "d": "Małe codzienne decyzje zamiast odkładania na później. System, który działa.",
+   "in": [
+    "Pełna kontrola: Nauczysz się, jak mówić „nie” rzeczom, które Cię zatrzymują",
+    "Trwałe rezultaty: Dowiesz się, dlaczego małe, codzienne decyzje są silniejsze niż wielkie zwroty",
+    "Więcej czasu: Dzięki lepszej dyscyplinie zrobisz pracę szybciej i zyskasz więcej czasu na to, co kochasz"
+   ],
+   "bo": [
+    "Dzienny plan dyscypliny",
+    "50 zdrowych nawyków",
+    "Wideo-poradnik: Jak pokonać odkładanie na później w 5 minut"
+   ]
   },
   {
    "k": "ribolov",
    "v": 54886933692739,
    "c": "rodzina",
    "t": "Sekrety udanego wędkowania",
-   "d": "Sprawdzone techniki, właściwe przynęty i lepszy połów przez cały rok."
+   "d": "Sprawdzone techniki, właściwe przynęty i lepszy połów przez cały rok.",
+   "in": [
+    "Przeczytaj wodę, zanim rzucisz",
+    "Właściwa przynęta we właściwy dzień",
+    "Rzut i precyzja",
+    "Pogoda, ciśnienie i księżyc",
+    "Dni, kiedy nic nie bierze"
+   ],
+   "bo": [
+    "Sezonowy kalendarz brań",
+    "Atlas 40 przynęt",
+    "Dziennik połowów"
+   ]
   },
   {
    "k": "bakin",
    "v": 54275830317379,
    "c": "kuchnia",
    "t": "Kuchnia babci",
-   "d": "Tradycyjne przepisy i domowe ciasta, jakie robiła babcia."
+   "d": "Tradycyjne przepisy i domowe ciasta, jakie robiła babcia.",
+   "in": [
+    "Powrót do rodzinnej tradycji",
+    "Pełna pewność siebie w kuchni",
+    "Zdrowe i naturalne potrawy",
+    "Zachwyt twoich bliskich"
+   ],
+   "bo": [
+    "Sekrety domowych przetworów na zimę",
+    "Jak upiec idealny domowy chleb bez wyrabiania",
+    "Lista zakupów najlepszych lokalnych składników"
+   ]
   },
   {
    "k": "um",
    "v": 53915902312771,
    "c": "siebie",
    "t": "Wewnątrz męskiego umysłu",
-   "d": "Dlaczego się wycofuje i milczy, i jak go wreszcie zrozumieć."
+   "d": "Dlaczego się wycofuje i milczy, i jak go wreszcie zrozumieć.",
+   "in": [
+    "Jak rozpoznać, kiedy jego milczenie nie jest przypadkiem, lecz taktyką",
+    "Jak mówić w sposób, który sprawi, że zacznie cię słuchać",
+    "Jak rozszyfrować jego „gierki” i elegancko skierować je na właściwy tor",
+    "Jak zachować pewność siebie i wewnętrzną siłę"
+   ],
+   "bo": [
+    "Lista „5 zdań, które natychmiast otwierają dialog”",
+    "Miniporadnik „Jak zachować spokój, gdy on milczy”",
+    "Przykłady prawdziwych rozmów z analizą"
+   ]
   },
   {
    "k": "macka",
    "v": 55108576346435,
    "c": "zwierzeta",
    "t": "Koci język",
-   "d": "Co kot mówi ogonem, uszami i miauczeniem i jak mu odpowiedzieć."
+   "d": "Co kot mówi ogonem, uszami i miauczeniem i jak mu odpowiedzieć.",
+   "in": [
+    "Ogon, uszy, oczy i wąsy: słownik bez słów",
+    "Mruczenie i miauczenie: co chce ci powiedzieć",
+    "Ugniatanie, „prezenty” i gonitwy o trzeciej w nocy",
+    "Podrapana kanapa i „wpadki” obok kuwety",
+    "Zaufanie, zabawa i spokojny dom"
+   ],
+   "bo": [
+    "Słownik kociego języka na lodówkę",
+    "21 zabaw, które twój kot pokocha",
+    "Lista kontrolna bezpiecznego domu",
+    "Dziennik twojego kota"
+   ]
   },
   {
    "k": "macky",
    "v": 55108579983683,
    "c": "zwierzeta",
    "t": "Koty, które zmieniają życie",
-   "d": "Historie i nauka o tym, dlaczego mruczenie wycisza umysł."
+   "d": "Historie i nauka o tym, dlaczego mruczenie wycisza umysł.",
+   "in": [
+    "Mruczenie i spokój",
+    "Rytm, który spina cały dzień",
+    "Dzieci, które czytają kotu",
+    "Kiedy w domu jest zbyt cicho",
+    "Twój kot, twój pierwszy krok"
+   ],
+   "bo": [
+    "Lista kontrolna przed adopcją kota",
+    "30 dni z nowym kotem",
+    "Plan domu, w którym kotu jest dobrze",
+    "Album „Historia mojego kota”"
+   ]
   },
   {
    "k": "kapor",
    "v": 55108584309059,
    "c": "rodzina",
    "t": "Sekrety łowienia karpi",
-   "d": "Sprawdzone zestawy, przynęty i taktyki na każdą porę roku."
+   "d": "Sprawdzone zestawy, przynęty i taktyki na każdą porę roku.",
+   "in": [
+    "Karp w rytmie pór roku i temperatury wody",
+    "Czytaj wodę i znajdź miejsce",
+    "Kulki, kukurydza, pellet i ziarna",
+    "Zestawy wyjaśnione słowami",
+    "Noc, hol i powrót do wody"
+   ],
+   "bo": [
+    "Karty zestawów krok po kroku",
+    "Sezonowy kalendarz przynęt",
+    "Dziennik połowów",
+    "Co spakować na zasiadkę"
+   ]
   },
   {
    "k": "zlocini",
    "v": 54904279957827,
    "c": "siebie",
    "t": "Zagadkowe zbrodnie",
-   "d": "80 zagadek. Rozwiążesz sprawę, zanim detektyw wskaże sprawcę?"
+   "d": "80 zagadek. Rozwiążesz sprawę, zanim detektyw wskaże sprawcę?",
+   "in": [
+    "80 spraw do rozwiązania",
+    "Od łatwych do bardzo trudnych",
+    "Rozwiązania z wyjaśnieniem",
+    "W pojedynkę lub w towarzystwie",
+    "Trening dla mózgu"
+   ],
+   "bo": [
+    "20 dodatkowych spraw",
+    "Notes detektywa",
+    "Sprawy dla grupy",
+    "Przewodnik: jak myśli detektyw"
+   ]
   },
   {
    "k": "pizza",
    "v": 54275785883971,
    "c": "kuchnia",
    "t": "Perfetta pizza",
-   "d": "Chrupiące ciasto i puszysty brzeg ze zwykłego domowego piekarnika."
+   "d": "Chrupiące ciasto i puszysty brzeg ze zwykłego domowego piekarnika.",
+   "in": [
+    "Idealnie chrupiące ciasto",
+    "Sekretne techniki fermentacji",
+    "Wybór składników najwyższej jakości",
+    "Profesjonalne efekty w zwykłym piekarniku"
+   ],
+   "bo": [
+    "Poradnik przygotowania domowego sosu pomidorowego",
+    "Lista kontrolna zakupów najlepszych składników",
+    "10 najpopularniejszych deserowych pizz dla łasuchów"
+   ]
   },
   {
    "k": "sebavedoma",
    "v": 55108576543043,
    "c": "rodzina",
    "t": "Dziewczyna pewna siebie",
-   "d": "Poradnik dla dziewczyn w wieku 11–15 lat o pewności siebie, przyjaźni i internecie."
+   "d": "Poradnik dla dziewczyn w wieku 11–15 lat o pewności siebie, przyjaźni i internecie.",
+   "in": [
+    "Pewność siebie, która nie zależy od lajków",
+    "Spokój z własnym ciałem, nawet gdy się zmienia",
+    "Przyjaciółki, dramy i odwaga, by powiedzieć „nie”",
+    "Bezpiecznie w internecie",
+    "Wielkie emocje, pierwsza miłość i rozmowy z tobą"
+   ],
+   "bo": [
+    "Dziennik „To jestem ja”",
+    "30 kart pewności siebie",
+    "Rodzinna lista kontrolna bezpiecznego internetu",
+    "Karty do rozmów mamy i córki"
+   ]
   },
   {
    "k": "psirec",
    "v": 55108587094339,
    "c": "zwierzeta",
    "t": "Psi język",
-   "d": "Co pies mówi ogonem, uszami i szczekaniem i jak mu odpowiedzieć."
+   "d": "Co pies mówi ogonem, uszami i szczekaniem i jak mu odpowiedzieć.",
+   "in": [
+    "Ogon, uszy, oczy i postawa: słownik bez słów",
+    "Szczekanie, warczenie i ciche sygnały spokoju",
+    "Ciągnięcie na smyczy, skakanie i szczekanie przy drzwiach",
+    "Pogryzione buty, dziury w ogródku i „cień” aż do łazienki",
+    "Zabawy na myślenie, dzieci i zaufanie"
+   ],
+   "bo": [
+    "Słownik psiego języka na lodówkę",
+    "21 zabaw dla bystrej psiej głowy",
+    "Lista kontrolna sygnałów stresu",
+    "Dziennik twojego psa"
+   ]
   },
   {
    "k": "fant",
    "v": 55147241832771,
    "c": "rodzina",
    "t": "Chłopak pewny siebie",
-   "d": "Poradnik dla chłopaków w wieku 11–15 lat o pewności siebie, przyjaźni i internecie."
+   "d": "Poradnik dla chłopaków w wieku 11–15 lat o pewności siebie, przyjaźni i internecie.",
+   "in": [
+    "Pewność siebie, która nie zależy od lajków ani wyświetleń",
+    "Gry i telefon bez kłótni w domu",
+    "Przyjaciele, paczka i odwaga, by powiedzieć „nie”",
+    "Bezpiecznie w internecie i w grach"
+   ],
+   "bo": [
+    "Dziennik „To jestem ja”",
+    "30 kart pewności siebie",
+    "Rodzinna lista kontrolna bezpiecznego internetu",
+    "Karty do rozmów taty i syna"
+   ]
   },
   {
    "k": "neuklonljiv",
    "v": 54904279171395,
    "c": "siebie",
    "t": "Niezłomny umysł",
-   "d": "Lekcje siły mentalnej na dni, gdy silna wola się kończy."
+   "d": "Lekcje siły mentalnej na dni, gdy silna wola się kończy.",
+   "in": [
+    "Spokój pod presją",
+    "Dyscyplina bez motywacji",
+    "Szybko na nogi po porażce",
+    "Odporny na cudze opinie",
+    "Rutyna nie do zatrzymania"
+   ],
+   "bo": [
+    "30-dniowe wyzwanie siły mentalnej",
+    "Karty na chwile presji",
+    "Dziennik dyscypliny"
+   ]
   },
   {
    "k": "stitna",
    "v": 55108581327171,
    "c": "kuchnia",
    "t": "Kuchnia przy Hashimoto",
-   "d": "Przepisy na 10–20 minut, które smakują całej rodzinie."
+   "d": "Przepisy na 10–20 minut, które smakują całej rodzinie.",
+   "in": [
+    "Jasna lista: co częściej, a co rzadziej",
+    "Sycące śniadania bez cukru",
+    "Zupy, dania główne i sałatki w 10–20 minut",
+    "Desery i przekąski bez cukru",
+    "Restauracja, wizyta u bliskich i rodzinne uroczystości"
+   ],
+   "bo": [
+    "Lista na lodówkę: częściej / rzadziej",
+    "14-dniowy jadłospis",
+    "Koszyk zakupów na tydzień",
+    "15 deserów bez cukru"
+   ]
   },
   {
    "k": "moc",
    "v": 53868656197955,
    "c": "siebie",
    "t": "Siła słów",
-   "d": "Jak mówić, żeby twoje słowa miały wagę w pracy i w domu."
+   "d": "Jak mówić, żeby twoje słowa miały wagę w pracy i w domu.",
+   "in": [
+    "Najskuteczniejsze psychologiczne zasady komunikacji",
+    "Praktyczne przykłady i porady do natychmiastowego zastosowania",
+    "Dla każdego, kto chce być słyszany i szanowany"
+   ],
+   "bo": [
+    "Najczęstsze błędy, przez które ludzie cię ignorują, i jak je naprawić"
+   ]
   },
   {
    "k": "konji",
    "v": 54886933496131,
    "c": "zwierzeta",
    "t": "Konie, które zmieniają życie",
-   "d": "Prawdziwe historie i nauka o spokoju, który daje koń."
+   "d": "Prawdziwe historie i nauka o spokoju, który daje koń.",
+   "in": [
+    "Nauka stojąca za spokojem",
+    "Koń jak lustro",
+    "Dzieci i konie",
+    "Pewność siebie przy 600 kilogramach",
+    "Twój pierwszy krok"
+   ],
+   "bo": [
+    "30-dniowy dziennik wyciszenia",
+    "Jak wybrać ośrodek hipoterapii",
+    "Karty ćwiczeń oddechowych",
+    "Poradnik dla rodziców"
+   ]
   },
   {
    "k": "pes",
    "v": 53943923278147,
    "c": "zwierzeta",
    "t": "Od dzikiego do wspaniałego",
-   "d": "Pies, który słucha i nie ciągnie na smyczy. Program na 21 dni."
+   "d": "Pies, który słucha i nie ciągnie na smyczy. Program na 21 dni.",
+   "in": [
+    "21 bezprzemocowych wskazówek dla posłusznego i szczęśliwego psa",
+    "Ćwiczenia podstawowe i zaawansowane",
+    "Kontrola na smyczy",
+    "Prawidłowa socjalizacja",
+    "Zdrowie i żywienie"
+   ],
+   "bo": [
+    "Poradnik z praktycznymi wskazówkami dotyczącymi codziennych sytuacji",
+    "Tracker postępów w wyzwaniach",
+    "Zeszyt ćwiczeń ze szczegółowymi instrukcjami",
+    "Codzienne zabawy dla psa"
+   ]
   }
  ]
 };
 const B=C.books,$=i=>document.getElementById(i),by=k=>B.find(b=>b.k===k),src=k=>`assets/${k}.webp`,T=C.t;
 const KEY='paket-'+C.cc;
-let pick=[],cat='*';
+let pick=[],cat='*',open=false,cur='';const FEW=8;
 try{pick=JSON.parse(sessionStorage.getItem(KEY)||'[]').filter(by).slice(0,3)}catch{}
 const pre=(new URLSearchParams(location.search).get('knjiga')||'').toLowerCase();
 if(by(pre)&&!pick.includes(pre)&&pick.length<3)pick=[pre,...pick];
 
-$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy">`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="ghost" type="button" data-set="${i}">${T.all}</button></div>`).join('');
+$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<button type="button" data-info="${x}" aria-label="${T.more}: ${by(x).t}"><img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy"></button>`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="btn" type="button" data-set="${i}">${T.all}</button><small>${T.say3}</small><button class="lnk" type="button" data-edit="${i}">${T.edit}</button></div>`).join('');
 $('chips').innerHTML=C.cats.map(([k,t])=>`<button type="button" data-cat="${k}">${t}</button>`).join('');
-$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3>${b.t}</h3><p>${b.d}</p><button type="button" data-add="${b.k}"></button></article>`).join('');
+$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3><button class="inf" type="button" data-info="${b.k}">${b.t}</button></h3><p>${b.d}<span class="more">${T.more}</span></p><button class="add" type="button" data-add="${b.k}"></button></article>`).join('');
 
 let heroSeen=true;const bar=()=>document.querySelector('.bar').classList.toggle('off',!pick.length&&heroSeen);
+const lab=k=>pick.includes(k)?T.rm:[T.add0,T.add1,T.add2,T.swap][pick.length];
 const draw=()=>{
  const n=pick.length;
  document.querySelectorAll('.book').forEach(e=>{
-  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('button');
-  e.hidden=cat!=='*'&&b.c!==cat;e.classList.toggle('on',on);
-  btn.textContent=on?T.rm:[T.add0,T.add1,T.add2,T.swap][n];
+  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('.add');
+  e.hidden=cat!=='*'?b.c!==cat:!open&&!on&&B.indexOf(b)>=FEW;e.classList.toggle('on',on);
+  btn.textContent=lab(e.dataset.k);
   btn.setAttribute('aria-label',btn.textContent+': '+b.t);
  });
  document.querySelectorAll('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
+ $('all').hidden=open||cat!=='*'||B.length<=FEW;
  $('slots').innerHTML=[0,1,2].map(i=>pick[i]?`<button class="slot" type="button" data-rm="${pick[i]}" aria-label="${T.rm}: ${by(pick[i]).t}"><img src="${src(pick[i])}" alt=""></button>`:`<div class="slot">${i+1}</div>`).join('');
  $('say').innerHTML=n?`<b>${C.price[n]}</b><span class="${n<3?'nudge':''}">${T['say'+n]}</span>`:`<span>${T.say0}</span>`;
  $('go').disabled=!n||(C.end&&Date.now()>=Date.parse(C.end));bar();
@@ -511,27 +793,49 @@ const tick=()=>{
  const d=Math.floor(s/86400);$('tb').textContent=(d?d+'\u00a0'+T.day+' ':'')+[s%86400/3600,s%3600/60,s%60].map(x=>z(Math.floor(x))).join(':');
 };
 const tid=C.end&&setInterval(tick,1000);if(C.end)tick();
-const toggle=k=>{pick=pick.includes(k)?pick.filter(x=>x!==k):pick.length===3?[...pick.slice(0,2),k]:[...pick,k];draw()};
+const toggle=k=>{const add=!pick.includes(k);pick=add?pick.length===3?[...pick.slice(0,2),k]:[...pick,k]:pick.filter(x=>x!==k);draw();if(add)track('AddToCart')};
+const track=e=>{try{fbq('track',e,{content_name:C.slug,content_type:'product',num_items:pick.length,value:C.val[pick.length],currency:C.iso})}catch{}};
+const cookie=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';
 const url=()=>{
  const q=new URLSearchParams(location.search),n=pick.length;q.delete('knjiga');
+ const at={},id=q.get('fbclid');for(const k of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'])at[k]=q.get(k);
+ at._fbc=cookie('_fbc')||(id?`fb.1.${Date.now()}.${id}`:'');at._fbp=cookie('_fbp');at.landing_page=location.pathname;
+ for(const k in at)if(at[k])q.set(`attributes[${k}]`,at[k]);
  if(C.code[n])q.set('discount',C.code[n]);
  q.set('attributes[Ponudba]',n===3?'3 knjige + darilo':n===2?'2 knjigi':'1 knjiga');
  return `${C.shop}/cart/${pick.map(k=>by(k).v+':1').join(',')}?${q}`;
 };
+const buy=t=>{
+ if(C.live){t.disabled=true;track('InitiateCheckout');location.href=url();setTimeout(()=>t.disabled=false,4000);return}
+ $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
+ $('dt').dataset.url=url();$('dlg').showModal();
+};
+const info=k=>{
+ const b=by(k),l=(h,x)=>x&&x.length?`<h3>${h}</h3><ul>${x.map(s=>`<li>${s}</li>`).join('')}</ul>`:'';cur=k;
+ $('ib').innerHTML=`<div class="ih"><img src="${src(k)}" alt="" width="420" height="629"><div><h2 id="ih">${b.t}</h2><p>${b.d}</p></div></div>${l(T.inb,b.in)}${l(T.bonh,b.bo)}`;
+ $('iadd').textContent=lab(k);history.pushState({knjiga:k},'');$('info').showModal();$('ib').scrollTop=0;
+};
+const shut=()=>{if(history.state&&history.state.knjiga)history.back();else $('info').close()};
+addEventListener('popstate',()=>{if($('info').open)$('info').close()});
+$('info').addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('info').addEventListener('click',e=>{if(e.target===$('info'))shut()});
+addEventListener('pageshow',e=>{if(e.persisted){document.querySelectorAll('button[disabled]').forEach(b=>b.disabled=false);draw()}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.add)toggle(d.add);
  else if(d.rm)toggle(d.rm);
  else if(d.cat){cat=d.cat;draw()}
- else if(d.set){pick=[...C.sets[d.set][2]];draw()}
+ else if(d.info)info(d.info);
+ else if(d.set){pick=[...C.sets[d.set][2]];draw();buy(t)}
+ else if(d.edit){pick=[...C.sets[d.edit][2]];draw();$('sestavi').scrollIntoView()}
+ else if(t.id==='all'){open=true;draw()}
+ else if(t.id==='iadd'){toggle(cur);shut()}
+ else if(t.id==='ix')shut();
  else if(t.id==='dx')$('dlg').close();
- else if(t.id==='go'){
-  if(C.live){t.disabled=true;try{fbq('track','InitiateCheckout',{content_name:'pl-trzy-ksiazki',content_type:'product',num_items:pick.length,value:[0, 89.99, 119.99, 134.99][pick.length],currency:'PLN'})}catch{}location.href=url();setTimeout(()=>t.disabled=false,4000);return}
-  $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
-  $('dt').dataset.url=url();$('dlg').showModal();
- }
+ else if(t.id==='go')buy(t);
 });
+$('all').textContent=C.cats[0][1]+' ('+B.length+')';
 draw();
 new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;bar()}).observe(document.querySelector('.hero .btn'));
 }

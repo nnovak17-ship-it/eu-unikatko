@@ -59,8 +59,12 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
 .set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .set div{display:flex;justify-content:center;background:#fff}
-.set img{width:36%;margin:0 -3%}
-.set img:nth-child(2){z-index:1;transform:scale(1.12)}
+.set div button{width:36%;margin:0 -3%;padding:0;border:0;background:none}
+.set div button:nth-child(2){z-index:1;transform:scale(1.12)}
+.set img{width:100%}
+.set .btn{min-height:50px;padding:10px 12px;font-size:17px}
+.lnk{border:0;background:none;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:4px;margin:-10px 0 -8px}
+.set small{color:var(--soft);font-size:15px;text-align:center;margin-top:-4px;line-height:1.3}.set small i{font-style:normal}
 .set h3{font-size:20px;font-weight:700;line-height:1.2}
 .set p{color:var(--soft);font-size:16px;flex:1;line-height:1.4}
 .ghost{min-height:48px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font-weight:700;padding:8px 12px}
@@ -76,11 +80,16 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .book img{mix-blend-mode:multiply;width:78%;margin:0 auto 14px;aspect-ratio:420/629;object-fit:contain}
 .book h3{font-size:19px;line-height:1.2;font-weight:700}
 .book p{color:var(--soft);font-size:16px;line-height:1.4;margin:6px 0 14px;flex:1}
-.book button{min-height:48px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
-.book button:hover{background:var(--deep)}
+.book .add{min-height:48px;position:relative;z-index:1;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
+.book .add:hover{background:var(--deep)}
 .book.on{border-color:var(--red);background:var(--tint)}
-.book.on button{background:var(--ink)}
-.book[hidden]{display:none}
+.book.on .add{background:var(--ink)}
+.book[hidden],[hidden]{display:none!important}
+.inf{border:0;background:none;padding:0;color:inherit;text-align:left;font:inherit;line-height:inherit;hyphens:inherit;width:100%}
+.inf::after{content:"";position:absolute;inset:0}
+.more{display:block;margin-top:6px;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.all{display:block;margin:20px auto 0;min-width:min(320px,100%)}
+.rate{display:flex;gap:8px;align-items:baseline;margin-top:10px;font-weight:600;font-size:15.5px}.rate i{color:var(--sun);font-style:normal}
 
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .get{list-style:none;padding:0;border-top:2px solid var(--ink)}
@@ -116,6 +125,12 @@ button.slot::after{content:"×";position:absolute;top:-7px;right:-7px;width:20px
 .bar .btn{flex:none}
 .btn[disabled]{background:#cdbfbf;cursor:default}
 dialog{border:0;border-radius:14px;max-width:460px;width:calc(100% - 32px);padding:24px;color:var(--ink)}
+#info{max-width:560px;padding:0;max-height:min(88dvh,820px);overflow:hidden}
+#info[open]{display:flex;flex-direction:column}
+#ib{overflow-y:auto;padding:22px 22px 8px;overscroll-behavior:contain}
+.ih{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;align-items:start}.ih h2{font-size:24px;line-height:1.15}.ih p{color:var(--soft);margin-top:8px}
+#ib h3{font-size:19px;margin-top:18px}#ib ul{margin:8px 0 0}#ib li{margin:5px 0}
+.ia{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.ia .btn{margin:0!important}
 dialog::backdrop{background:rgba(30,0,0,.55)}
 dialog ul{padding-left:20px;margin:12px 0}
 dialog .btn{width:100%;margin-top:16px}
@@ -134,16 +149,23 @@ dialog .btn{width:100%;margin-top:16px}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:3px max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
  .band{padding-block:34px}.lead{margin-top:8px}
 }
-@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book button{font-size:16px;line-height:1.15}}
-@media(max-width:430px){.sets{grid-template-columns:minmax(0,1fr)}.set img{width:27%}.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
+@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book .add{font-size:16px;line-height:1.15}}
+@media(max-width:430px){.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
 @media(max-width:400px){.say b{font-size:18px}.bar .btn{padding-inline:11px}}
 @media(max-width:374px){
  .bar .in{gap:8px}.slots{gap:5px}.slot{width:29px;height:46px}button.slot img{height:42px}button.slot::after{right:-5px;width:17px;height:17px;font-size:13px;line-height:16px}
- .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book button{padding:6px}
+ .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book .add{padding:6px}
 }
 @media(max-width:700px) and (max-height:600px){.hero p{font-size:17px;margin:8px 0 12px}.hero small{margin-top:8px}.fan{max-width:26svh}.timer{padding-block:4px;font-size:15px}.timer b{font-size:16px}.top{padding-block:5px;font-size:14px}}
 @media(max-height:480px){.bar{padding-block:6px}.slot{height:44px;width:32px}button.slot img{height:40px}.bar .btn{min-height:44px;padding-block:6px}.fan{max-width:300px}}
 .bar{transition:transform .2s}.bar.off{transform:translateY(110%);visibility:hidden}
+@media(max-width:700px){
+ .sets{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 10px;scroll-padding-inline:max(5vw,16px);gap:12px;scrollbar-width:none}.sets::-webkit-scrollbar{display:none}
+ .set{flex:0 0 min(82%,330px);scroll-snap-align:start}
+ .tier{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 14px}.tier .p{grid-column:2;grid-row:1/3;font-size:28px;margin:0}.tier h3{font-size:19px;grid-column:1;grid-row:1}.tier .e{grid-column:1;grid-row:2;font-size:15px}
+ .tier .n{display:none}.tier.best .n{display:block;grid-column:1/3;margin-top:10px;padding-top:10px}.tier.best .tag{grid-column:1/3;justify-self:start}.tier.best h3{grid-row:2}.tier.best .e{grid-row:3}.tier.best .p{grid-row:2/4}
+ .ih{grid-template-columns:minmax(0,96px) minmax(0,1fr)}.ih h2{font-size:21px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="Tre libri a 29,99 €"><meta property="og:description" content="Un libro costa 19,99 €, due 26,99 €, tre 29,99 €. Quali, lo scegli tu."><meta property="og:url" content="https://eu.unikatko.com/it-tre-libri/"><meta property="og:image" content="https://eu.unikatko.com/it-tre-libri/assets/og.jpg">
@@ -161,6 +183,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
   <p>Un libro costa 19,99 €, due 26,99 €, tre 29,99 €. Quali, lo scegli tu.</p>
   <a class="btn" href="#izberi">Scegli i tuoi tre libri</a>
   <small>Paghi solo quando hai il pacco in mano.</small>
+  <div class="rate"><i aria-hidden="true">★</i>Il 93% dei clienti ha dato una valutazione eccellente</div>
  </div>
  <div class="fan">
   <img src="assets/ener.webp" alt="L’energia delle parole" width="420" height="629">
@@ -170,7 +193,21 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  </div>
 </div></header>
 
-<section class="band"><div class="in">
+<section class="band tint" id="izberi"><div class="in">
+ <h2>Non sai quali tre? Prendi un tris già pronto.</h2>
+ <p class="lead">Un clic e sei alla cassa. Se un libro non fa per te, sostituiscilo.</p>
+ <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band" id="sestavi"><div class="in">
+ <h2>Componi il tuo pacchetto</h2>
+ <p class="lead">Combina come vuoi: uno per te, uno per chi ami, uno da regalare.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+ <button class="ghost all" id="all" type="button"></button>
+</div></section>
+
+<section class="band tint"><div class="in">
  <h2>Più libri prendi, meno costa ciascuno</h2>
  <div class="tiers">
   <div class="tier"><h3>1 libro</h3><div class="p">19,99 €</div><div class="e">prezzo normale</div><div class="n">Va bene se te ne serve davvero uno solo.</div></div>
@@ -180,20 +217,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  <p class="ship">La spedizione costa 2,99 € per tutto il pacco, che dentro ci sia un libro o tre. Con il pagamento alla consegna si aggiungono 3,99 €.</p>
 </div></section>
 
-<section class="band tint"><div class="in">
- <h2>Non sai quali tre? Prendi un tris già pronto.</h2>
- <p class="lead">Un clic e tutti e tre sono nel pacco. Puoi ancora cambiare qualsiasi libro.</p>
- <div class="sets" id="sets"></div>
-</div></section>
-
-<section class="band" id="izberi"><div class="in">
- <h2>Componi il tuo pacchetto</h2>
- <p class="lead">Combina come vuoi: uno per te, uno per chi ami, uno da regalare.</p>
- <div class="chips" id="chips"></div>
- <div class="grid" id="grid"></div>
-</div></section>
-
-<section class="band tint"><div class="in why">
+<section class="band"><div class="in why">
  <div>
   <h2>Perché possiamo darti il terzo libro a 3 €?</h2>
   <p class="lead">Perché un pacco con tre libri ci costa quasi quanto un pacco con uno. Il corriere passa una volta. La scatola la prepariamo una volta. L’ordine lo gestiamo una volta.</p>
@@ -234,6 +258,7 @@ fbq('init','1880149752512955');fbq('track','PageView');fbq('track','ViewContent'
  <div class="say" id="say" aria-live="polite"></div>
  <button class="btn" id="go" type="button">Ordina</button>
 </div></div>
+<dialog id="info" aria-labelledby="ih"><div id="ib"></div><div class="ia"><button class="btn" type="button" id="iadd"></button><button class="ghost" type="button" id="ix">Chiudi</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="font-size:26px">Riepilogo dell’ordine</h2><div id="dt"></div><button class="btn" type="button" id="dx">Chiudi</button></dialog>
 
 <script>
@@ -243,6 +268,14 @@ const C={
  "end": null,
  "cc": "IT",
  "live": true,
+ "slug": "it-tre-libri",
+ "iso": "EUR",
+ "val": [
+  0,
+  19.99,
+  26.99,
+  29.99
+ ],
  "shop": "https://it.unikatko.eu",
  "price": [
   "",
@@ -272,6 +305,10 @@ const C={
   "swap": "Cambia l’ultimo",
   "rm": "Togli",
   "gift": "Regalo: piano «Dalla lettura all’abitudine»",
+  "edit": "Cambia un libro",
+  "more": "Cosa c’è nel libro",
+  "inb": "Nel libro trovi",
+  "bonh": "I bonus del libro",
   "day": "g",
   "ended": "L’offerta è terminata."
  },
@@ -341,164 +378,401 @@ const C={
    "v": 59155022184782,
    "c": "casa",
    "t": "Perfetta pizza",
-   "d": "Impasto croccante e cornicione alveolato con il forno di casa."
+   "d": "Impasto croccante e cornicione alveolato con il forno di casa.",
+   "in": [
+    "Impasto perfettamente croccante",
+    "Tecniche segrete di fermentazione",
+    "Scelta di ingredienti di qualità",
+    "Risultati professionali in un forno tradizionale"
+   ],
+   "bo": [
+    "Guida per preparare una salsa di pomodoro fatta in casa",
+    "Checklist per acquistare i migliori ingredienti",
+    "10 delle pizze dolci più amate per i golosi"
+   ]
   },
   {
    "k": "ener",
    "v": 59669897609550,
    "c": "te",
    "t": "L’energia delle parole",
-   "d": "Come le parole che ti dici cambiano emozioni e relazioni."
+   "d": "Come le parole che ti dici cambiano emozioni e relazioni.",
+   "in": [
+    "Riconoscere le 7 frasi che ti ripeti senza accorgertene — quelle che ti tengono ferma",
+    "Trasformare il dialogo interno in 3 passi concreti, da usare già da domani mattina",
+    "Smettere di confondere l'autocritica con l'essere realista (è qui che quasi tutte si bloccano)",
+    "Costruire una routine di 5 minuti che cambia il tono della giornata prima ancora che inizi",
+    "La verità controintuitiva: le persone sicure non pensano in positivo — pensano in modo preciso"
+   ],
+   "bo": [
+    "Il diario guidato di 21 giorni per riscrivere il dialogo interno",
+    "La lista delle frasi-trappola da tenere sul telefono",
+    "L'audio-esercizio del mattino"
+   ]
   },
   {
    "k": "kuzki",
    "v": 61188021256526,
    "c": "casa",
    "t": "Cani che cambiano la vita",
-   "d": "Storie vere e scienza: perché un cane ci calma."
+   "d": "Storie vere e scienza: perché un cane ci calma.",
+   "in": [
+    "La scienza dietro la calma",
+    "Stress e ansia",
+    "Bambini e cani",
+    "Meno solitudine",
+    "Il tuo primo passo"
+   ],
+   "bo": [
+    "Diario della calma in 30 giorni con il cane",
+    "Come scegliere il cane giusto per te",
+    "Schede di esercizi per la calma con il cane",
+    "Guida per i genitori: bambini e cani"
+   ]
   },
   {
    "k": "femme",
    "v": 52601439387982,
    "c": "coppia",
    "t": "Risveglia la tua Femme Fatale interiore",
-   "d": "Linguaggio del corpo, carisma e la sicurezza di una donna che si fa notare."
+   "d": "Linguaggio del corpo, carisma e la sicurezza di una donna che si fa notare.",
+   "in": [
+    "Come sedurre e diventare desiderabile agli occhi di qualsiasi uomo",
+    "Tecniche pratiche di magnetismo femminile: linguaggio del corpo e comunicazione non verbale",
+    "Come acquisire fiducia in te stessa e liberare la Femme Fatale che è in te",
+    "Aspetti psicologici del carisma e dell’attrazione"
+   ],
+   "bo": []
   },
   {
    "k": "airfry",
    "v": 61879482515790,
    "c": "casa",
    "t": "Ricettario per friggitrice ad aria",
-   "d": "150 ricette facili. Veloci, croccanti e con meno olio."
+   "d": "150 ricette facili. Veloci, croccanti e con meno olio.",
+   "in": [
+    "Temperatura e tempo esatti per ogni ricetta",
+    "Dalla colazione al dolce",
+    "Verdure, contorni e stuzzichini salati",
+    "Surgelati finalmente come devono essere",
+    "Gli errori che rovinano i piatti — e la pulizia veloce"
+   ],
+   "bo": [
+    "Tabella di temperature e tempi per 100 alimenti",
+    "Menu di 14 giorni con la friggitrice ad aria",
+    "Lista della spesa: cosa avere sempre in casa",
+    "20 dolci con la friggitrice ad aria"
+   ]
   },
   {
    "k": "kapor",
    "v": 61879313596750,
    "c": "passioni",
    "t": "I segreti della pesca alla carpa",
-   "d": "Montature, esche e tattiche collaudate per ogni stagione."
+   "d": "Montature, esche e tattiche collaudate per ogni stagione.",
+   "in": [
+    "La carpa stagione per stagione",
+    "Leggi l'acqua e trova il posto",
+    "Boilies, mais, pellet e granaglie",
+    "Montature spiegate a parole",
+    "Notte, combattimento e rilascio"
+   ],
+   "bo": [
+    "Schede delle montature passo dopo passo",
+    "Calendario stagionale delle esche",
+    "Diario delle catture",
+    "Cosa portare a pesca"
+   ]
   },
   {
    "k": "28pos",
    "v": 52601205293390,
    "c": "coppia",
    "t": "Metodo rivoluzionario per l’obbedienza dei bambini",
-   "d": "Tuo figlio ti ascolta senza urla, punizioni o litigi. Piano di 28 giorni."
+   "d": "Tuo figlio ti ascolta senza urla, punizioni o litigi. Piano di 28 giorni.",
+   "in": [
+    "Far sì che tuo figlio ti ascolti subito, senza bisogno di ripetere",
+    "Favorire la collaborazione senza resistenza, negoziazioni e litigi",
+    "Affrontare efficacemente la disobbedienza e i comportamenti scorretti attraverso strategie pratiche",
+    "Gestire con calma e controllo gli scatti d’ira e le esplosioni emotive"
+   ],
+   "bo": [
+    "Guida rapida all’obbedienza dei bambini",
+    "Tecniche per calmare e risolvere i conflitti in famiglia",
+    "Accesso a un gruppo e-mail riservato ai genitori"
+   ]
   },
   {
    "k": "konji",
    "v": 61105526210894,
    "c": "passioni",
    "t": "Cavalli che cambiano la vita",
-   "d": "Storie vere e la scienza della calma che si trova accanto a un cavallo."
+   "d": "Storie vere e la scienza della calma che si trova accanto a un cavallo.",
+   "in": [
+    "La scienza dietro la calma",
+    "Il cavallo come specchio",
+    "Bambini e cavalli",
+    "Fiducia in sé accanto a 600 chili",
+    "Il tuo primo passo"
+   ],
+   "bo": [
+    "Diario della calma in 30 giorni",
+    "Come scegliere un centro di ippoterapia",
+    "Schede di esercizi di respirazione",
+    "Guida per i genitori"
+   ]
   },
   {
    "k": "psih",
    "v": 59156150845774,
    "c": "te",
    "t": "Psicologia del controllo",
-   "d": "Controlla le emozioni e mantieni la calma in ogni situazione."
+   "d": "Controlla le emozioni e mantieni la calma in ogni situazione.",
+   "in": [
+    "Controllo totale sulle reazioni allo stress",
+    "Intelligenza emotiva eccezionale, applicata",
+    "Pace interiore duratura in meno di 30 giorni",
+    "Sicurezza in sé impenetrabile nei conflitti"
+   ],
+   "bo": [
+    "Guida al rilassamento rapido in 2 minuti",
+    "Accesso esclusivo alla serie video \"Calma sotto pressione\"",
+    "Challenge di 10 giorni per la resilienza mentale"
+   ]
   },
   {
    "k": "izbiram",
    "v": 61105531519310,
    "c": "te",
    "t": "Ho dato tutto, ora scelgo me stessa",
-   "d": "Per le donne stanche di mettere sempre tutti gli altri al primo posto."
+   "d": "Per le donne stanche di mettere sempre tutti gli altri al primo posto.",
+   "in": [
+    "La stanchezza che nessuno vede",
+    "Perché salvi sempre tutti gli altri",
+    "I confini non sono egoismo",
+    "Come tornare a sentirti",
+    "Il giorno in cui scegli te stessa"
+   ],
+   "bo": [
+    "Piano di 21 giorni per tornare a te",
+    "Guida ai confini: 30 frasi",
+    "Carte per la riflessione del mattino e della sera",
+    "Quaderno di esercizi: la mia energia, il mio tempo, i miei confini"
+   ]
   },
   {
    "k": "bakin",
    "v": 59156015907150,
    "c": "casa",
    "t": "La cucina della nonna",
-   "d": "Ricette tradizionali e dolci fatti in casa, come li faceva lei."
+   "d": "Ricette tradizionali e dolci fatti in casa, come li faceva lei.",
+   "in": [
+    "Riscoprire la tradizione di famiglia",
+    "Massima sicurezza in cucina",
+    "Pasti sani e naturali",
+    "L’entusiasmo dei tuoi cari"
+   ],
+   "bo": [
+    "I segreti delle conserve fatte in casa",
+    "Lista della spesa per i migliori ingredienti locali"
+   ]
   },
   {
    "k": "um",
    "v": 55142186090830,
    "c": "coppia",
    "t": "Dentro la mente maschile",
-   "d": "Perché si chiude e non risponde, e come capirlo davvero."
+   "d": "Perché si chiude e non risponde, e come capirlo davvero.",
+   "in": [
+    "Come riconoscere quando il suo silenzio non è casuale, ma una tattica",
+    "Come parlare in modo che inizi ad ascoltarti invece di ignorarti",
+    "Come decifrare i suoi “giochi” e reindirizzarli con eleganza",
+    "Come mantenere la tua sicurezza e forza interiore"
+   ],
+   "bo": [
+    "Elenco “5 frasi che aprono subito il dialogo”",
+    "Mini-guida “Come restare calma quando lui tace”",
+    "Esempi di conversazioni reali con analisi"
+   ]
   },
   {
    "k": "vera",
    "v": 59669898592590,
    "c": "te",
    "t": "Forza della fede",
-   "d": "Preghiere che portano speranza e forza, nei giorni belli e in quelli difficili."
+   "d": "Preghiere che portano speranza e forza, nei giorni belli e in quelli difficili.",
+   "in": [
+    "Parole per i momenti di ansia, di gratitudine, di smarrimento e di attesa",
+    "Brevi riflessioni che accompagnano ogni preghiera, da leggere in pochi minuti",
+    "Un percorso semplice per ritrovare un ritmo quotidiano di raccoglimento",
+    "Una verità spesso dimenticata: la pace non si cerca una volta sola — si coltiva ogni giorno"
+   ],
+   "bo": [
+    "Il piccolo percorso di 21 giorni di preghiera quotidiana",
+    "Le pagine per annotare pensieri e ringraziamenti",
+    "Una selezione di preghiere per la famiglia"
+   ]
   },
   {
    "k": "pes",
    "v": 55165271277902,
    "c": "casa",
    "t": "Da selvaggio a adorabile",
-   "d": "Un cane che ascolta e non tira al guinzaglio. Programma di 21 giorni."
+   "d": "Un cane che ascolta e non tira al guinzaglio. Programma di 21 giorni.",
+   "in": [
+    "21 consigli non violenti per un cane obbediente e felice",
+    "Esercizi di base e avanzati",
+    "Controllo al guinzaglio",
+    "Corretta socializzazione",
+    "Salute e alimentazione"
+   ],
+   "bo": [
+    "Guida pratica per le situazioni quotidiane con il cane",
+    "Scheda di monitoraggio dei progressi",
+    "Quaderno di lavoro con istruzioni dettagliate",
+    "Giochi divertenti per ogni giorno"
+   ]
   },
   {
    "k": "psirec",
    "v": 61879371694414,
    "c": "casa",
    "t": "Il linguaggio del cane",
-   "d": "Cosa ti dice il cane con coda, orecchie e abbaio, e come rispondergli."
+   "d": "Cosa ti dice il cane con coda, orecchie e abbaio, e come rispondergli.",
+   "in": [
+    "Coda, orecchie, occhi e postura: un dizionario senza parole",
+    "Abbaio, ringhio e i segnali silenziosi della calma",
+    "Tirare al guinzaglio, saltare addosso, abbaiare alla porta",
+    "Scarpe rosicchiate, buche in giardino e un'«ombra» fino al bagno",
+    "Giochi per la mente, bambini e fiducia"
+   ],
+   "bo": [
+    "Dizionario del linguaggio canino da frigo",
+    "21 giochi per una mente canina sveglia",
+    "Checklist dei segnali di stress",
+    "Il diario del tuo cane"
+   ]
   },
   {
    "k": "govor",
    "v": 52601393414478,
    "c": "te",
    "t": "Parla come un leader",
-   "d": "Dillo con chiarezza e sicurezza, così ti ascoltano fino in fondo."
+   "d": "Dillo con chiarezza e sicurezza, così ti ascoltano fino in fondo.",
+   "in": [
+    "Come catturare il pubblico e mantenere la sua attenzione",
+    "Le regole di comunicazione efficace utilizzate dai leader e imprenditori di successo",
+    "I segreti dei discorsi e delle presentazioni potenti che ispirano e motivano",
+    "Come migliorare il tuo modo di pensare e prendere decisioni migliori"
+   ],
+   "bo": [
+    "Piano di 14 giorni per migliorare le tue abilità comunicative",
+    "Suggerimenti per preparare e tenere discorsi indimenticabili",
+    "Come lasciare un'impressione da genio + esercizi pratici"
+   ]
   },
   {
    "k": "28pre",
    "v": 55159410852174,
    "c": "coppia",
    "t": "Metodo rivoluzionario per una relazione senza liti",
-   "d": "Dal litigio alla complicità. Una sfida di 28 giorni per due."
+   "d": "Dal litigio alla complicità. Una sfida di 28 giorni per due.",
+   "in": [
+    "Come fermare un litigio prima ancora che inizi – con un metodo semplicissimo",
+    "Le 4 fasi della riconnessione usate dai terapeuti di coppia",
+    "Frasi di comunicazione che riducono subito la tensione",
+    "Come risolvere i disaccordi senza ricadere negli attacchi personali"
+   ],
+   "bo": [
+    "Mini-guida “Soluzioni al conflitto in 60 secondi”",
+    "15 domande per conversazioni serali più profonde",
+    "Diario della vostra sfida di 28 giorni"
+   ]
   },
   {
    "k": "macka",
    "v": 61879103390030,
    "c": "casa",
    "t": "Il linguaggio dei gatti",
-   "d": "Cosa ti dice il gatto con coda, orecchie e miagolio, e come rispondergli."
+   "d": "Cosa ti dice il gatto con coda, orecchie e miagolio, e come rispondergli.",
+   "in": [
+    "Coda, orecchie, occhi e baffi: un dizionario senza parole",
+    "Fusa e miagolii: cosa vuole dirti",
+    "Impastare, «regali» e corse alle tre di notte",
+    "Divano graffiato e «incidenti» fuori dalla lettiera",
+    "Fiducia, gioco e una casa tranquilla"
+   ],
+   "bo": [
+    "Dizionario del linguaggio dei gatti per il frigo",
+    "21 giochi che il tuo gatto adorerà",
+    "Checklist per una casa sicura",
+    "Il diario del tuo gatto"
+   ]
   },
   {
    "k": "stroje",
    "v": 61879214833998,
    "c": "passioni",
    "t": "Macchine che decisero la guerra",
-   "d": "30 storie della Seconda guerra mondiale, da Enigma al T-34."
+   "d": "30 storie della Seconda guerra mondiale, da Enigma al T-34.",
+   "in": [
+    "Carri armati che cambiarono il campo di battaglia",
+    "Duello nei cieli: Spitfire, Bf 109, Mustang e B-17",
+    "Enigma e i decrittatori",
+    "Radar e V-2: invenzioni in anticipo sui tempi",
+    "Sommergibili, portaerei, Jeep e Katjuša"
+   ],
+   "bo": [
+    "Atlante delle 12 battaglie decisive",
+    "Linea del tempo della guerra 1939–1945",
+    "Quiz: 100 domande per appassionati di storia",
+    "Schede delle macchine"
+   ]
   },
   {
    "k": "disci",
    "v": 59669898559822,
    "c": "te",
    "t": "Disciplina che cambia tutto",
-   "d": "Piccole decisioni ogni giorno, invece di rimandare. Un sistema che dura."
+   "d": "Piccole decisioni ogni giorno, invece di rimandare. Un sistema che dura.",
+   "in": [
+    "Perché la motivazione ti tradisce sempre — e cosa metterci al suo posto",
+    "Come costruire abitudini che reggono anche nei giorni storti",
+    "I 3 momenti della giornata in cui la disciplina si vince o si perde",
+    "Come gestire l'impulso nei 10 secondi che contano davvero",
+    "La verità controintuitiva: non è la forza di volontà che ti serve di più — è ridurre il numero di scelte"
+   ],
+   "bo": [
+    "Il piano di 30 giorni per costruire un'abitudine",
+    "Il sistema di tracciamento giornaliero",
+    "Il capitolo su come ripartire dopo una ricaduta"
+   ]
   }
  ]
 };
 const B=C.books,$=i=>document.getElementById(i),by=k=>B.find(b=>b.k===k),src=k=>`assets/${k}.webp`,T=C.t;
 const KEY='paket-'+C.cc;
-let pick=[],cat='*';
+let pick=[],cat='*',open=false,cur='';const FEW=8;
 try{pick=JSON.parse(sessionStorage.getItem(KEY)||'[]').filter(by).slice(0,3)}catch{}
 const pre=(new URLSearchParams(location.search).get('knjiga')||'').toLowerCase();
 if(by(pre)&&!pick.includes(pre)&&pick.length<3)pick=[pre,...pick];
 
-$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy">`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="ghost" type="button" data-set="${i}">${T.all}</button></div>`).join('');
+$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<button type="button" data-info="${x}" aria-label="${T.more}: ${by(x).t}"><img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy"></button>`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="btn" type="button" data-set="${i}">${T.all}</button><small>${T.say3}</small><button class="lnk" type="button" data-edit="${i}">${T.edit}</button></div>`).join('');
 $('chips').innerHTML=C.cats.map(([k,t])=>`<button type="button" data-cat="${k}">${t}</button>`).join('');
-$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3>${b.t}</h3><p>${b.d}</p><button type="button" data-add="${b.k}"></button></article>`).join('');
+$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3><button class="inf" type="button" data-info="${b.k}">${b.t}</button></h3><p>${b.d}<span class="more">${T.more}</span></p><button class="add" type="button" data-add="${b.k}"></button></article>`).join('');
 
 let heroSeen=true;const bar=()=>document.querySelector('.bar').classList.toggle('off',!pick.length&&heroSeen);
+const lab=k=>pick.includes(k)?T.rm:[T.add0,T.add1,T.add2,T.swap][pick.length];
 const draw=()=>{
  const n=pick.length;
  document.querySelectorAll('.book').forEach(e=>{
-  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('button');
-  e.hidden=cat!=='*'&&b.c!==cat;e.classList.toggle('on',on);
-  btn.textContent=on?T.rm:[T.add0,T.add1,T.add2,T.swap][n];
+  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('.add');
+  e.hidden=cat!=='*'?b.c!==cat:!open&&!on&&B.indexOf(b)>=FEW;e.classList.toggle('on',on);
+  btn.textContent=lab(e.dataset.k);
   btn.setAttribute('aria-label',btn.textContent+': '+b.t);
  });
  document.querySelectorAll('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
+ $('all').hidden=open||cat!=='*'||B.length<=FEW;
  $('slots').innerHTML=[0,1,2].map(i=>pick[i]?`<button class="slot" type="button" data-rm="${pick[i]}" aria-label="${T.rm}: ${by(pick[i]).t}"><img src="${src(pick[i])}" alt=""></button>`:`<div class="slot">${i+1}</div>`).join('');
  $('say').innerHTML=n?`<b>${C.price[n]}</b><span class="${n<3?'nudge':''}">${T['say'+n]}</span>`:`<span>${T.say0}</span>`;
  $('go').disabled=!n||(C.end&&Date.now()>=Date.parse(C.end));bar();
@@ -511,27 +785,49 @@ const tick=()=>{
  const d=Math.floor(s/86400);$('tb').textContent=(d?d+'\u00a0'+T.day+' ':'')+[s%86400/3600,s%3600/60,s%60].map(x=>z(Math.floor(x))).join(':');
 };
 const tid=C.end&&setInterval(tick,1000);if(C.end)tick();
-const toggle=k=>{pick=pick.includes(k)?pick.filter(x=>x!==k):pick.length===3?[...pick.slice(0,2),k]:[...pick,k];draw()};
+const toggle=k=>{const add=!pick.includes(k);pick=add?pick.length===3?[...pick.slice(0,2),k]:[...pick,k]:pick.filter(x=>x!==k);draw();if(add)track('AddToCart')};
+const track=e=>{try{fbq('track',e,{content_name:C.slug,content_type:'product',num_items:pick.length,value:C.val[pick.length],currency:C.iso})}catch{}};
+const cookie=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';
 const url=()=>{
  const q=new URLSearchParams(location.search),n=pick.length;q.delete('knjiga');
+ const at={},id=q.get('fbclid');for(const k of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'])at[k]=q.get(k);
+ at._fbc=cookie('_fbc')||(id?`fb.1.${Date.now()}.${id}`:'');at._fbp=cookie('_fbp');at.landing_page=location.pathname;
+ for(const k in at)if(at[k])q.set(`attributes[${k}]`,at[k]);
  if(C.code[n])q.set('discount',C.code[n]);
  q.set('attributes[Ponudba]',n===3?'3 knjige + darilo':n===2?'2 knjigi':'1 knjiga');
  return `${C.shop}/cart/${pick.map(k=>by(k).v+':1').join(',')}?${q}`;
 };
+const buy=t=>{
+ if(C.live){t.disabled=true;track('InitiateCheckout');location.href=url();setTimeout(()=>t.disabled=false,4000);return}
+ $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
+ $('dt').dataset.url=url();$('dlg').showModal();
+};
+const info=k=>{
+ const b=by(k),l=(h,x)=>x&&x.length?`<h3>${h}</h3><ul>${x.map(s=>`<li>${s}</li>`).join('')}</ul>`:'';cur=k;
+ $('ib').innerHTML=`<div class="ih"><img src="${src(k)}" alt="" width="420" height="629"><div><h2 id="ih">${b.t}</h2><p>${b.d}</p></div></div>${l(T.inb,b.in)}${l(T.bonh,b.bo)}`;
+ $('iadd').textContent=lab(k);history.pushState({knjiga:k},'');$('info').showModal();$('ib').scrollTop=0;
+};
+const shut=()=>{if(history.state&&history.state.knjiga)history.back();else $('info').close()};
+addEventListener('popstate',()=>{if($('info').open)$('info').close()});
+$('info').addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('info').addEventListener('click',e=>{if(e.target===$('info'))shut()});
+addEventListener('pageshow',e=>{if(e.persisted){document.querySelectorAll('button[disabled]').forEach(b=>b.disabled=false);draw()}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.add)toggle(d.add);
  else if(d.rm)toggle(d.rm);
  else if(d.cat){cat=d.cat;draw()}
- else if(d.set){pick=[...C.sets[d.set][2]];draw()}
+ else if(d.info)info(d.info);
+ else if(d.set){pick=[...C.sets[d.set][2]];draw();buy(t)}
+ else if(d.edit){pick=[...C.sets[d.edit][2]];draw();$('sestavi').scrollIntoView()}
+ else if(t.id==='all'){open=true;draw()}
+ else if(t.id==='iadd'){toggle(cur);shut()}
+ else if(t.id==='ix')shut();
  else if(t.id==='dx')$('dlg').close();
- else if(t.id==='go'){
-  if(C.live){t.disabled=true;try{fbq('track','InitiateCheckout',{content_name:'it-tre-libri',content_type:'product',num_items:pick.length,value:[0, 19.99, 26.99, 29.99][pick.length],currency:'EUR'})}catch{}location.href=url();setTimeout(()=>t.disabled=false,4000);return}
-  $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
-  $('dt').dataset.url=url();$('dlg').showModal();
- }
+ else if(t.id==='go')buy(t);
 });
+$('all').textContent=C.cats[0][1]+' ('+B.length+')';
 draw();
 new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;bar()}).observe(document.querySelector('.hero .btn'));
 }
